@@ -5,6 +5,7 @@
 - [Directory](https://cyberegg.wiki-power.com/): PCB/FPC/SMT/CNC/3D/components/material samples/kits; filter by status, audience, cadence and cost.
 - [Methodology](https://cyberegg.wiki-power.com/method/): evidence and status definitions; active means publicly documented rules only.
 - [Structured JSON](https://cyberegg.wiki-power.com/data.json): stable IDs, verified dates, cost conditions, provider sources and examples.
+- [Local CLI and MCP](https://cyberegg.wiki-power.com/ai-tool.json): installable offline search, detail, snapshot metadata, and explicit two-snapshot comparison; no remote requests or claims.
 - [Sitemap](https://cyberegg.wiki-power.com/sitemap.xml): crawlable static detail pages.
 
 ## Official benefit records

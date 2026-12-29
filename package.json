@@ -1,1 +1,29 @@
-{"name":"cyberegg-directory","version":"0.1.0","private":true,"scripts":{"build":"node scripts/build.cjs","test":"node scripts/test.cjs","serve":"node scripts/serve.cjs","refresh":"node scripts/refresh-check.cjs"},"engines":{"node":">=18"},"license":"MIT"}
+{
+  "name": "cyberegg-directory",
+  "version": "0.2.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node scripts/test.cjs && node --test scripts/snapshot.test.cjs",
+    "serve": "node scripts/serve.cjs",
+    "refresh": "node scripts/refresh-check.cjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "bin": {
+    "cyberegg": "bin/cyberegg.cjs",
+    "cyberegg-mcp": "bin/mcp.cjs"
+  },
+  "files": [
+    "bin/*.cjs",
+    "scripts/snapshot.cjs",
+    "scripts/data.cjs",
+    "public/data.json",
+    "public/ai-tool.json",
+    "public/llms.txt",
+    "README.md",
+    "LICENSE"
+  ]
+}

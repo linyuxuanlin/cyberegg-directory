@@ -1,0 +1,132 @@
+{
+  "name": "Cyber Egg",
+  "version": "0.2.0",
+  "description": "Read-only offline search and comparison of public maker benefit snapshots. Not a redemption or eligibility service.",
+  "website": "https://cyberegg.wiki-power.com/",
+  "repository": "https://github.com/linyuxuanlin/cyberegg-directory",
+  "data": "https://cyberegg.wiki-power.com/data.json",
+  "documentation": "https://github.com/linyuxuanlin/cyberegg-directory#local-cli-and-mcp",
+  "transport": "stdio",
+  "setup": "Clone the repository, run npm run build and npm pack, then npm install -g ./cyberegg-directory-0.2.0.tgz. Or run node bin/mcp.cjs from the checkout.",
+  "command": "cyberegg-mcp",
+  "tools": [
+    {
+      "name": "search_maker_benefits",
+      "description": "Filter documented public benefits; defaults to effective active status",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "PCB",
+              "FPC",
+              "SMT",
+              "CNC",
+              "3D",
+              "Components",
+              "Materials",
+              "Kits"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "all",
+              "active",
+              "unknown",
+              "expired"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "fabrication",
+              "discount",
+              "sample",
+              "sponsorship"
+            ]
+          },
+          "payment": {
+            "type": "string",
+            "enum": [
+              "zero_possible",
+              "shipping_extra",
+              "conditional",
+              "order_required",
+              "discount",
+              "approval",
+              "unknown"
+            ]
+          },
+          "cadence": {
+            "type": "string",
+            "enum": [
+              "first",
+              "monthly",
+              "ongoing",
+              "limited"
+            ]
+          },
+          "audience": {
+            "type": "string",
+            "enum": [
+              "personal",
+              "enterprise",
+              "education",
+              "community"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          }
+        }
+      }
+    },
+    {
+      "name": "get_maker_benefit",
+      "description": "Read a stable ID with official links, effective status and caveats",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 128
+          }
+        }
+      }
+    },
+    {
+      "name": "get_snapshot_info",
+      "description": "Read date, digest and status coverage",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "compare_maker_snapshots",
+      "description": "Compare startup-configured previous and current local snapshots; requires --previous at launch",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false
+      }
+    }
+  ]
+}

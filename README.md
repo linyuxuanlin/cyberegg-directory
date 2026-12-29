@@ -18,6 +18,41 @@ npm run serve
 
 本地静态服务只监听 127.0.0.1。前端 no-login、无外部分析、无支付、无代领券，仅本机浏览器收藏。静态 HTML 支持禁用 JavaScript 后阅读全部条目，增强交互提供搜索、类别、状态、对象、领取节奏、费用、资源形式、排序及关注。
 
+
+## Local CLI and MCP
+
+The offline tools return the directory's **published rules**, not current coupon stock, personal eligibility or actual checkout totals. They perform no network requests, account access, redemption or writes. Use the official source links to independently verify any offer before spending money or submitting a design.
+
+Install from the source package (Node.js 18+, no runtime dependencies; not published on the npm registry):
+
+```sh
+git clone https://github.com/linyuxuanlin/cyberegg-directory
+cd cyberegg-directory
+npm run build
+npm pack
+npm install -g ./cyberegg-directory-0.2.0.tgz
+cyberegg info
+cyberegg search '{"category":"PCB","audience":"personal","payment":"shipping_extra"}'
+cyberegg get jlc-cnc-monthly
+```
+
+Search supports query, category, status (active by default, all/unknown/expired explicit), audience, type, payment, cadence, limit (1–100), offset (0–1000). Each record includes official links, raw status and current effective status, verification date, costs and limits. The bundled snapshot is only as recent as its displayed published date. Review stale and expired records separately. Download a new **public** snapshot from [data.json](https://cyberegg.wiki-power.com/data.json) yourself, save it as a distinct file, and pass the absolute path. Never use private files or credentials as snapshots.
+
+```sh
+cyberegg --snapshot /absolute/path/current.json search '{"query":"3D","status":"all"}'
+cyberegg --previous /absolute/path/previous.json --snapshot /absolute/path/current.json compare
+```
+
+The original version-1 data schema remains compatible. The added `snapshot.contentHash` is SHA-256 over the normalized public records, sorted by stable ASCII ID, not over the entire file; it changes when record content changes, not just the build date. It is an integrity indicator, **not a signature** or proof that a vendor verified it. Legacy version-1 files without a digest are marked as such. Comparison reports added, removed and changed fields plus status aging between the two actual snapshot dates; deletion is not proof that a vendor ended an offer. Nothing invents a previous snapshot.
+
+For a local MCP client that supports stdio, configure:
+
+```json
+{"mcpServers":{"cyberegg":{"command":"cyberegg-mcp","args":[]}}}
+```
+
+Or use the checkout directly with the absolute path to `bin/mcp.cjs` and command `node`. Optionally provide startup arguments `["--snapshot","/absolute/current.json","--previous","/absolute/previous.json"]`. Four read-only tools: `search_maker_benefits`, `get_maker_benefit`, `get_snapshot_info`, `compare_maker_snapshots`. The comparison tool requires a prior snapshot configured at startup; tools cannot select files, fetch URLs, or execute arbitrary instructions. Restart the process after replacing a snapshot. See the [machine-readable descriptor](https://cyberegg.wiki-power.com/ai-tool.json).
+
 ## 数据与刷新
 
 `offers.json` 是唯一源数据，稳定 ID。每项要求 `provider,title,category,status,type,payment,cadence,audience,region,benefit,gate,cost,terms,example,deadline,lastVerified,sourceUpdated,rank,source[{label,url}]`。使用 `scripts/data.cjs` 里的枚举；日期为 YYYY-MM-DD、北京时间。仅来源为公开厂家/官方活动或官方文档。原始证据只保留官方链接和自行改写的事实，不收录私人账号、优惠券专属码、手机号、个人地址或秘密项目。
