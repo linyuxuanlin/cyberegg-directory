@@ -30,7 +30,7 @@ git clone https://github.com/linyuxuanlin/cyberegg-directory
 cd cyberegg-directory
 npm run build
 npm pack
-npm install -g ./cyberegg-directory-0.2.0.tgz
+npm install -g ./cyberegg-directory-0.2.1.tgz
 cyberegg info
 cyberegg search '{"category":"PCB","audience":"personal","payment":"shipping_extra"}'
 cyberegg get jlc-cnc-monthly

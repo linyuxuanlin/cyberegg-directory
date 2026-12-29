@@ -16,6 +16,7 @@ function make(rows,generatedOn=D.today()){
 }
 function validateSnapshot(raw){
  if(!obj(raw)||raw.version!==1||!Array.isArray(raw.offers)||raw.offers.length>1000)throw Error('Unsupported snapshot format');
+ if(!date(raw.generatedOn))throw Error('Explicit valid snapshot date required');
  const s=make(raw.offers,raw.generatedOn);
  if(raw.lastVerified!==s.lastVerified)throw Error('Inconsistent latest verification date');
  if(raw.snapshot!==undefined&&(!obj(raw.snapshot)||raw.snapshot.algorithm!=='sha256'||raw.snapshot.contentHash!==s.snapshot.contentHash||raw.snapshot.records!==s.snapshot.records))throw Error('Snapshot digest or count mismatch');

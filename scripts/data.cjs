@@ -10,13 +10,13 @@ const CADENCES={first:'首次',monthly:'每月',ongoing:'按项目申请',limite
 const AUDIENCES={personal:'个人创客',enterprise:'企业研发',education:'高校教育',community:'社群组织'};
 const isDate=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;
 const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-const own=(a,k)=>Object.hasOwn(a,k);
+const own=(a,k)=>typeof k==='string'&&Object.hasOwn(a,k);
 function validate(list){
  if(!Array.isArray(list))throw Error('offers must be an array');
  const ids=new Set();
  for(const r of list){
   if(!r||typeof r!=='object'||!['id','provider','title','region','benefit','gate','cost','terms','example'].every(k=>typeof r[k]==='string'&&r[k].trim()))throw Error('Missing field');
-  if(!/^[a-z0-9-]+$/.test(r.id)||ids.has(r.id))throw Error('Duplicate or invalid id: '+r.id);
+  if(!/^[a-z0-9-]{1,128}$/.test(r.id)||ids.has(r.id))throw Error('Duplicate or invalid id: '+r.id);
   ids.add(r.id);
   if(!own(CATEGORIES,r.category)||!own(STATUSES,r.status)||!own(TYPES,r.type)||!own(PAYMENTS,r.payment)||!own(CADENCES,r.cadence))throw Error('Invalid taxonomy: '+r.id);
   if(!Array.isArray(r.audience)||!r.audience.length||r.audience.some(a=>!own(AUDIENCES,a))||new Set(r.audience).size!==r.audience.length)throw Error('Audience invalid: '+r.id);

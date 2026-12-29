@@ -1,13 +1,13 @@
 {
   "name": "Cyber Egg",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Read-only offline search and comparison of public maker benefit snapshots. Not a redemption or eligibility service.",
   "website": "https://cyberegg.wiki-power.com/",
   "repository": "https://github.com/linyuxuanlin/cyberegg-directory",
   "data": "https://cyberegg.wiki-power.com/data.json",
   "documentation": "https://github.com/linyuxuanlin/cyberegg-directory#local-cli-and-mcp",
   "transport": "stdio",
-  "setup": "Clone the repository, run npm run build and npm pack, then npm install -g ./cyberegg-directory-0.2.0.tgz. Or run node bin/mcp.cjs from the checkout.",
+  "setup": "Clone the repository, run npm run build and npm pack, then npm install -g ./cyberegg-directory-0.2.1.tgz. Or run node bin/mcp.cjs from the checkout.",
   "command": "cyberegg-mcp",
   "tools": [
     {
