@@ -1,0 +1,690 @@
+{
+  "version": 1,
+  "generatedOn": "2026-12-29",
+  "lastVerified": "2026-12-29",
+  "taxonomy": {
+    "categories": {
+      "PCB": "PCB 制板",
+      "FPC": "FPC 柔性板",
+      "SMT": "SMT / 钢网",
+      "CNC": "CNC 加工",
+      "3D": "3D 打印",
+      "Components": "元器件",
+      "Materials": "材料样件",
+      "Kits": "开发套件"
+    },
+    "statuses": {
+      "active": "规则可查",
+      "unknown": "待核验",
+      "expired": "已结束"
+    },
+    "types": {
+      "fabrication": "打样减免",
+      "discount": "优惠券",
+      "sample": "实物样品",
+      "sponsorship": "项目赞助"
+    },
+    "payments": {
+      "zero_possible": "合规可 0 元",
+      "shipping_extra": "加工免 / 运费另计",
+      "conditional": "需确认额外费用",
+      "order_required": "需搭配消费",
+      "discount": "满减 / 抵扣",
+      "approval": "资格审核",
+      "unknown": "费用未核实"
+    },
+    "cadences": {
+      "first": "首次",
+      "monthly": "每月",
+      "ongoing": "开放申请",
+      "limited": "限时"
+    },
+    "audiences": {
+      "personal": "个人创客",
+      "enterprise": "企业研发",
+      "education": "高校教育",
+      "community": "社群组织"
+    }
+  },
+  "offers": [
+    {
+      "id": "jlc-cnc-monthly",
+      "provider": "嘉立创 CNC",
+      "title": "每月 2 件免费 CNC 打样",
+      "category": "CNC",
+      "status": "active",
+      "type": "fabrication",
+      "payment": "shipping_extra",
+      "cadence": "monthly",
+      "audience": [
+        "personal",
+        "enterprise"
+      ],
+      "region": "中国大陆",
+      "benefit": "2 件免费 + 8 件特价/月",
+      "cost": "免费仅指符合活动的加工件；运费另计，螺纹等额外加工可能收费。",
+      "terms": "官方规则至 2027-04-01（可能调整）。每日 9:00 按产能放额度；同款每次最多 2 件；STEP/STP 系统评估及人工审核；固定加工标准，非外观件。成品模型默认授权平台宣传展示，不上传保密设计。",
+      "example": "自己设计微型铝板安装座，先确认活动工艺和总运费，再决定是否下单。",
+      "deadline": "2027-04-01",
+      "source": [
+        {
+          "label": "活动规则（2026-10-09）",
+          "url": "https://www.jlc-cnc.com/techArticleDetails/67af33bd92c1426699f38bf177a52a37/1"
+        },
+        {
+          "label": "活动入口（需登录）",
+          "url": "https://www.jlc-cnc.com/ac/ACjHqISL/CPelEtwn"
+        }
+      ],
+      "lastVerified": "2026-12-29",
+      "sourceUpdated": "2026-10-09",
+      "rank": 1,
+      "gate": "STEP/STP 审核；固定工艺；每日 9:00 放额度"
+    },
+    {
+      "id": "jlc-pcb-monthly",
+      "provider": "嘉立创 PCB",
+      "title": "每月 2 张 PCB 免费打样券",
+      "category": "PCB",
+      "status": "active",
+      "type": "fabrication",
+      "payment": "shipping_extra",
+      "cadence": "monthly",
+      "audience": [
+        "personal",
+        "enterprise"
+      ],
+      "region": "中国大陆",
+      "benefit": "2 张/月 · 板费免",
+      "cost": "运费通常正常收取；加急、超规格或特殊工艺可能收费。",
+      "terms": "未满足上月 PCB 实付¥20且已发货，仅可领取嘉立创 EDA 原生设计专用券；满足可选通用券。OSP 1–6 层、沉金 2/4/6 层，沉金面积≤20%；6 层有尺寸/数量/绿油等限制及晒图要求。禁止返单、拆单、开源文件、账号滥用。券30天有效。",
+      "example": "原创双层传感器小板，用真实项目原生设计，出 Gerber 后核对券与工艺。",
+      "deadline": null,
+      "source": [
+        {
+          "label": "领券中心（2026-11-28 更新）",
+          "url": "https://www.jlc.com/coupons"
+        },
+        {
+          "label": "规则详解",
+          "url": "https://www.jlc.com/portal/server_guide_65083.html"
+        }
+      ],
+      "lastVerified": "2026-12-29",
+      "sourceUpdated": "2026-11-28",
+      "rank": 2,
+      "gate": "EDA 原生设计或上月 PCB 实付≥20 元且已发货"
+    },
+    {
+      "id": "jlc-fpc-first",
+      "provider": "嘉立创 FPC",
+      "title": "FPC 新用户免费券 + 100 元券",
+      "category": "FPC",
+      "status": "active",
+      "type": "fabrication",
+      "payment": "conditional",
+      "cadence": "first",
+      "audience": [
+        "personal",
+        "enterprise"
+      ],
+      "region": "中国大陆",
+      "benefit": "1 张免费券 + ¥100 现金券",
+      "cost": "现金券满0元可用，但两券不可叠加；运费、额外工艺需看结算。",
+      "terms": "FPC新客可领1张免费打样券（30天）及¥100现金券（60天）；免费券支持1–4层、≤10×10cm、5片单片、黄色覆盖膜，按层数限制板厚等，沉金≤20%，须通过嘉立创小助手下单。老客助力规则另见下一条。",
+      "example": "做一条原创传感器柔性连接板，先按FPC弯曲和装配要求设计；仅实际需要时领券。",
+      "deadline": null,
+      "source": [
+        {
+          "label": "FPC 官方活动与细则",
+          "url": "https://www.jlc-fpc.com/promotional"
+        }
+      ],
+      "lastVerified": "2026-12-29",
+      "sourceUpdated": null,
+      "rank": 3,
+      "gate": "FPC 新客；≤10×10cm、1–4层、5片"
+    },
+    {
+      "id": "jlc-fpc-recurring",
+      "provider": "嘉立创 FPC",
+      "title": "FPC 老客月度券",
+      "category": "FPC",
+      "status": "active",
+      "type": "fabrication",
+      "payment": "conditional",
+      "cadence": "monthly",
+      "audience": [
+        "personal",
+        "enterprise"
+      ],
+      "region": "中国大陆",
+      "benefit": "1 张/月 · 条件领取",
+      "cost": "券与加工规格需满足；运费及附加费用结算确认。",
+      "terms": "直接促销页细则：老客通过真实好友助力累计30次，可领当月券，30天有效；站内另有 PCB/FPC 共用额度的规则。两个渠道有重叠，不能当作叠加保证；禁止自助力或重复账号。工艺限制同1–4层FPC。",
+      "example": "在真实柔性排线项目需要第二版时，按自己账户已显示的资格选择，不为领券额外做无用件。",
+      "deadline": null,
+      "source": [
+        {
+          "label": "FPC 促销规则（30次/月）",
+          "url": "https://www.jlc-fpc.com/promotional"
+        },
+        {
+          "label": "官方 PCB/FPC 共享额度说明",
+          "url": "https://www.jlc.com/coupons"
+        }
+      ],
+      "lastVerified": "2026-12-29",
+      "sourceUpdated": null,
+      "rank": 4,
+      "gate": "老客需 30 次真实好友助力；注意共享额度"
+    },
+    {
+      "id": "jlc-3dp-first",
+      "provider": "嘉立创 3D 打印",
+      "title": "首参与免费 3D 打样",
+      "category": "3D",
+      "status": "active",
+      "type": "fabrication",
+      "payment": "zero_possible",
+      "cadence": "first",
+      "audience": [
+        "personal",
+        "enterprise"
+      ],
+      "region": "中国大陆",
+      "benefit": "1 张 · 合规订单包邮",
+      "cost": "符合免费订单规格且审核通过时，规则列免费单包邮；不保证所有模型通过。",
+      "terms": "新老用户首次参与可无消费门槛领取1张，X树脂与高值材料二选一，30天有效。单次≤2款各1件，每边≤10cm、总体积≤70cm³，壁厚＞0.8mm、孔径＞1.5mm；仅原创/拥有权利且符合功能性模型，非功能手办、工艺品和公用网络模型不支持。免费件有生产标识；9:00额度刷新，审核失败可能转付费单，付款前核验。",
+      "example": "为现有仪表做自设计小型支架或电路盒（非装饰摆件），检查壁厚、孔和体积。",
+      "deadline": null,
+      "source": [
+        {
+          "label": "免费打样活动页",
+          "url": "https://www.jlc-3dp.cn/freePrint"
+        },
+        {
+          "label": "规则细则（2026-01-09更新）",
+          "url": "https://www.jlc-3dp.cn/companyNewsDetails/49072.html"
+        },
+        {
+          "label": "近期优惠券使用流程",
+          "url": "https://www.jlc-3dp.cn/industryNewsDetails/40118.html"
+        }
+      ],
+      "lastVerified": "2026-12-29",
+      "sourceUpdated": "2026-01-09",
+      "rank": 5,
+      "gate": "首次参与；原创功能件；尺寸、厚度与审核限制"
+    },
+    {
+      "id": "jlc-3dp-recurring",
+      "provider": "嘉立创 3D 打印",
+      "title": "次月及之后的免费打样券",
+      "category": "3D",
+      "status": "active",
+      "type": "fabrication",
+      "payment": "zero_possible",
+      "cadence": "monthly",
+      "audience": [
+        "personal",
+        "enterprise"
+      ],
+      "region": "中国大陆",
+      "benefit": "1 张/月 · 助力条件",
+      "cost": "合规免费单包邮；高值券二次领取需上月实付订单达到门槛。",
+      "terms": "首参与后需真实好友助力累计100助力值；高值券的后续领取另需上自然月已付款且已发货订单累计实付≥¥20。禁止自助力、刷单或滥用。材料、每日额度及模型要求以当期规则和审核为准。",
+      "example": "已有功能原型测试结果，需要更改安装孔时再做下一版，不为获得券空跑。",
+      "deadline": null,
+      "source": [
+        {
+          "label": "免费打样活动页",
+          "url": "https://www.jlc-3dp.cn/freePrint"
+        },
+        {
+          "label": "规则细则",
+          "url": "https://www.jlc-3dp.cn/companyNewsDetails/49072.html"
+        }
+      ],
+      "lastVerified": "2026-12-29",
+      "sourceUpdated": "2026-01-09",
+      "rank": 6,
+      "gate": "100 助力值；高值券复领另需上月实付≥20元"
+    },
+    {
+      "id": "igus-3dp",
+      "provider": "igus / 易格斯",
+      "title": "200 元内工程塑料免费定制样品",
+      "category": "3D",
+      "status": "active",
+      "type": "fabrication",
+      "payment": "conditional",
+      "cadence": "first",
+      "audience": [
+        "enterprise"
+      ],
+      "region": "中国大陆 · 企业",
+      "benefit": "¥200 研发补贴",
+      "cost": "含税报价≤¥200全额补贴；更高只减¥200。官方未明确运费承担，需询价确认。",
+      "terms": "此前未购买过 igus 3D 打印产品且未参加该活动的企业，一次；支持SLS、FDM及iglidur材料，上传模型由团队确认报价与选材。不是个人无门槛权益。",
+      "example": "真实企业研发滑块、耐磨导向件或衬套小样，验证摩擦和配合；由授权人员申请。",
+      "deadline": null,
+      "source": [
+        {
+          "label": "易格斯中国活动细则",
+          "url": "https://www.igus.cn/info/3d-printing-tool-promotion"
+        }
+      ],
+      "lastVerified": "2026-12-29",
+      "sourceUpdated": null,
+      "rank": 7,
+      "gate": "首次、未参加过的企业；实际含税报价"
+    },
+    {
+      "id": "jlc-smt-blindbox",
+      "provider": "嘉立创 SMT",
+      "title": "PCB + SMT 盲盒加工权益",
+      "category": "SMT",
+      "status": "active",
+      "type": "fabrication",
+      "payment": "conditional",
+      "cadence": "monthly",
+      "audience": [
+        "personal",
+        "enterprise"
+      ],
+      "region": "中国大陆",
+      "benefit": "加工费可能免 · 元件另付",
+      "cost": "仅在抽/领到对应券且订单匹配时，制板及相应 SMT 加工费减免；元器件及其他费用须核对。",
+      "terms": "与 PCB 月度券共享规则，非固定每月免费装配；实际盲盒券面和结算页决定范围。需要真实 PCB/SMT 工艺和 BOM；不得为了凑券无效贴片。",
+      "example": "已设计的低速控制板确需贴片，准备 BOM 与坐标文件，核对哪些工序免收。",
+      "deadline": null,
+      "source": [
+        {
+          "label": "最新领券中心 FAQ",
+          "url": "https://www.jlc.com/coupons"
+        },
+        {
+          "label": "SMT 盲盒细则",
+          "url": "https://www.jlc.com/portal/server_guide_37595.html"
+        }
+      ],
+      "lastVerified": "2026-12-29",
+      "sourceUpdated": "2026-11-28",
+      "rank": 8,
+      "gate": "必须获得对应盲盒券；元件费用自付"
+    },
+    {
+      "id": "lcsc-samples",
+      "provider": "LCSC Electronics",
+      "title": "订单内的替代元件免费样品",
+      "category": "Components",
+      "status": "active",
+      "type": "sample",
+      "payment": "order_required",
+      "cadence": "monthly",
+      "audience": [
+        "personal",
+        "enterprise"
+      ],
+      "region": "国际站 · 配送地区看结算",
+      "benefit": "每单≤$10 · 月≤3 SKU",
+      "cost": "商品金额超过$50才解锁，每单样品价值上限$10，正常订单运费及税费仍看结算。",
+      "terms": "只有标记可样品的元件和数量有效，样品随订单寄出，超量原价，禁止转售、无退换；先核对替代器件规格，非独立免费包裹。",
+      "example": "真实采购 BOM 已超过门槛时，顺带试两种连接器或电容替代料。",
+      "deadline": null,
+      "source": [
+        {
+          "label": "样品目录",
+          "url": "https://www.lcsc.com/samples"
+        },
+        {
+          "label": "样品申请官方规则",
+          "url": "https://www.lcsc.com/help-center/coupons-promotions/free-sample-offer"
+        }
+      ],
+      "lastVerified": "2026-12-29",
+      "sourceUpdated": null,
+      "rank": 9,
+      "gate": "商品金额>$50，指定 SKU 随订单寄出"
+    },
+    {
+      "id": "ti-samples",
+      "provider": "Texas Instruments（TI）",
+      "title": "面向设计工程师的 IC 样品",
+      "category": "Components",
+      "status": "active",
+      "type": "sample",
+      "payment": "approval",
+      "cadence": "ongoing",
+      "audience": [
+        "enterprise"
+      ],
+      "region": "国际 · 企业资格/地区另审",
+      "benefit": "合格器件少量样品",
+      "cost": "型号是否支持、数量、运费税费和权限以实际样品页面为准。",
+      "terms": "首次须申请样品权限并审批，使用真实企业域名账户；不能用免费邮箱，TI可拒绝；不同型号和地区有限制。只用于实际产品设计或器件资格验证。",
+      "example": "所属企业确有新电源器件的设计验证需求时，经授权申请合适型号的小样。",
+      "deadline": null,
+      "source": [
+        {
+          "label": "TI 样品权限官方 FAQ",
+          "url": "https://www.ti.com/en-us/support/faqs/inventory-product-availability/sample-ics"
+        }
+      ],
+      "lastVerified": "2026-12-29",
+      "sourceUpdated": null,
+      "rank": 10,
+      "gate": "真实企业域名账户；首次申请权限并审核"
+    },
+    {
+      "id": "adi-samples",
+      "provider": "Analog Devices（ADI）",
+      "title": "合资格客户的免费器件样品",
+      "category": "Components",
+      "status": "active",
+      "type": "sample",
+      "payment": "approval",
+      "cadence": "ongoing",
+      "audience": [
+        "enterprise",
+        "education"
+      ],
+      "region": "国际 · 中国地区清关规则适用",
+      "benefit": "少量免费元件",
+      "cost": "官方说明样品不收运费；选择其物流清关可维持免费，自行报关可能承担税费。数量因型号而异。",
+      "terms": "真实企业或大学域名注册；型号供应及审批受限。官方FAQ数量口径有别，一般少量（例如2颗/款、每次≤4款的指导），不承诺额度。中国高校/地区相关子品牌可能另有限制。",
+      "example": "高校传感测量课题或企业合法测试板需要评估 ADC/放大器，申请适合的真实型号。",
+      "deadline": null,
+      "source": [
+        {
+          "label": "样品申请 FAQ",
+          "url": "https://www.analog.com/en/support/sample-products/faq-sample-requests.html"
+        },
+        {
+          "label": "订购与运费税费 FAQ",
+          "url": "https://www.analog.com/en/support/ordering-faqs.html"
+        }
+      ],
+      "lastVerified": "2026-12-29",
+      "sourceUpdated": null,
+      "rank": 11,
+      "gate": "真实企业/高校邮箱；型号、数量、地区审批"
+    },
+    {
+      "id": "jlccnc-new-user",
+      "provider": "JLCCNC 国际站",
+      "title": "国际 CNC 新用户券包",
+      "category": "CNC",
+      "status": "active",
+      "type": "discount",
+      "payment": "discount",
+      "cadence": "first",
+      "audience": [
+        "personal",
+        "enterprise"
+      ],
+      "region": "国际站 · 地区/支付方式限制",
+      "benefit": "合计 $70 券包（并非现金）",
+      "cost": "每单券额、门槛、配送地址/支付方式不同；运费税费和加工余款看结算。",
+      "terms": "新客户注册有资格获得合计$70优惠券，具体构成条件随账号；每批订单限用1张，不能叠加或追加旧单。不要与中国站的2件免费混算。",
+      "example": "国际配送的原创外壳原型已需要加工时，只按实际可用的一张券评估总支出。",
+      "deadline": null,
+      "source": [
+        {
+          "label": "国际站官方优惠券规则",
+          "url": "https://jlccnc.com/help/article/how-to-get-and-use-a-coupon-for-your-order"
+        }
+      ],
+      "lastVerified": "2026-12-29",
+      "sourceUpdated": "2025-07-28",
+      "rank": 12,
+      "gate": "国际站新客；具体券取决于地址及支付方式"
+    },
+    {
+      "id": "seeed-fusion-education",
+      "provider": "Seeed Studio Fusion",
+      "title": "教育项目 PCB/PCBA 赞助",
+      "category": "SMT",
+      "status": "active",
+      "type": "sponsorship",
+      "payment": "approval",
+      "cadence": "ongoing",
+      "audience": [
+        "education"
+      ],
+      "region": "国际 · 学校资格",
+      "benefit": "$30–100 项目优惠券",
+      "cost": "经团队批准才可能获得券；制板、元件、装配、配送等哪些减免以批准内容为准。",
+      "terms": "教师和学生使用学校邮箱，说明基于Seeed产品的真实课程/项目、用途、主题及完成时间。非私人账号无条件领取。",
+      "example": "有校园传感网络课程板时，由真实项目负责人提出课程和样板需求。",
+      "deadline": null,
+      "source": [
+        {
+          "label": "Fusion Sponsorship 官方",
+          "url": "https://www.seeedstudio.com/fusion-pcb-pcba-sponsorship.html"
+        }
+      ],
+      "lastVerified": "2026-12-29",
+      "sourceUpdated": null,
+      "rank": 13,
+      "gate": "真实教师/学生项目，学校邮箱，团队审批"
+    },
+    {
+      "id": "pcbway-education",
+      "provider": "PCBWay",
+      "title": "非营利和教育 PCB 项目赞助",
+      "category": "PCB",
+      "status": "active",
+      "type": "sponsorship",
+      "payment": "shipping_extra",
+      "cadence": "ongoing",
+      "audience": [
+        "education",
+        "personal",
+        "enterprise"
+      ],
+      "region": "国际 · 非营利项目",
+      "benefit": "审批后可能免 PCB 费",
+      "cost": "官方明确运费自付，装配非免费但可能折扣；具体金额按项目审查。",
+      "terms": "提交真实项目资料（图、说明、进度等）供审核；学校用户提供校内地址与身份信息，工程师说明非营利项目。不同竞赛项目逐案审核，不保证通过。",
+      "example": "真实开源教学板有需求且符合非营利项目，准备公开可分享的材料后再自行申请。",
+      "deadline": null,
+      "source": [
+        {
+          "label": "PCBWay 教育与工程项目赞助",
+          "url": "https://m.pcbway.com/project/sponsorlearn.aspx"
+        }
+      ],
+      "lastVerified": "2026-12-29",
+      "sourceUpdated": null,
+      "rank": 14,
+      "gate": "教育或真实非营利项目；需项目材料与评审"
+    },
+    {
+      "id": "seeed-robotics-workshop",
+      "provider": "Seeed Studio",
+      "title": "Physical AI 工作坊硬件合作",
+      "category": "Kits",
+      "status": "active",
+      "type": "sponsorship",
+      "payment": "approval",
+      "cadence": "ongoing",
+      "audience": [
+        "community",
+        "education"
+      ],
+      "region": "国际 · 合作伙伴/地区审查",
+      "benefit": "1 套演示机械臂 + 最多5套借用",
+      "cost": "合作页列免费展示/教学套件和借用支持；主办方需提供场地、设备及教程/活动内容，配送及审批以方案为准。借用不等于赠送。",
+      "terms": "面向有真实活动能力的社群/教育机构，需申请伙伴，提供场地、设施、本地主办人与技术内容等。不是个人赠品。",
+      "example": "实际举办开源机械臂公开教学工作坊的团队才适用；先确定活动场地和内容。",
+      "deadline": null,
+      "source": [
+        {
+          "label": "Seeed 全球 AI Workshop 合作",
+          "url": "https://www.seeedstudio.com/blog/ai-global-workshop-copy/"
+        }
+      ],
+      "lastVerified": "2026-12-29",
+      "sourceUpdated": null,
+      "rank": 15,
+      "gate": "真实社群/教育工作坊合作，有场地和组织能力"
+    },
+    {
+      "id": "formlabs-samples",
+      "provider": "Formlabs",
+      "title": "树脂/粉末标准打印材料样件",
+      "category": "Materials",
+      "status": "active",
+      "type": "sample",
+      "payment": "approval",
+      "cadence": "ongoing",
+      "audience": [
+        "personal",
+        "enterprise",
+        "education"
+      ],
+      "region": "国际 · 中国配送待确认",
+      "benefit": "可申请标准样件",
+      "cost": "厂商提供样件供评估，部分样件免费；是否免费及目的地配送/税费需具体申请确认。非自定义打印。",
+      "terms": "按材料/产品页面选择官方预制样件，常为真实产品评估场景；定制样品另询价。不同地区不保证同款可领。",
+      "example": "比较官方 SLA 样件表面效果与 SLS 粉末质感，不把样件当作自己的原型零件。",
+      "deadline": null,
+      "source": [
+        {
+          "label": "Formlabs 样件目录",
+          "url": "https://formlabs.com/products/sample-parts/"
+        },
+        {
+          "label": "官方样件说明",
+          "url": "https://formlabs.com/support/Can-I-order-samples-of-Formlabs-materials/"
+        }
+      ],
+      "lastVerified": "2026-12-29",
+      "sourceUpdated": null,
+      "rank": 16,
+      "gate": "指定官方材料样件；地区和样品资格需确认"
+    },
+    {
+      "id": "jlc-stencil",
+      "provider": "嘉立创钢网",
+      "title": "纳米钢网免费体验券（待再核实）",
+      "category": "SMT",
+      "status": "unknown",
+      "type": "discount",
+      "payment": "unknown",
+      "cadence": "limited",
+      "audience": [
+        "personal",
+        "enterprise"
+      ],
+      "region": "中国大陆",
+      "benefit": "纳米工艺体验券 · 范围待确认",
+      "cost": "券仅适用纳米钢网订单；尚未确认是否免整张钢网及运费。",
+      "terms": "公开搜索曾显示每日200个名额、先领券后使用，且不可叠加。当前官方页未能直接读取完整条款；未确认实际领取。仅作为待查线索，不记作免费钢网。",
+      "example": "有真实细间距贴片工艺需求时再核对活动页面与钢网总价。",
+      "deadline": null,
+      "source": [
+        {
+          "label": "官方钢网活动入口",
+          "url": "https://www.jlc-gw.com/free-coupon"
+        }
+      ],
+      "lastVerified": "2026-12-29",
+      "sourceUpdated": null,
+      "rank": 17,
+      "gate": "缺少当前完整活动条款，暂不认定免费"
+    },
+    {
+      "id": "szlcsc-sea-plan",
+      "provider": "立创商城",
+      "title": "大航海研发免费元器件计划（待查）",
+      "category": "Components",
+      "status": "unknown",
+      "type": "sample",
+      "payment": "order_required",
+      "cadence": "monthly",
+      "audience": [
+        "personal",
+        "enterprise"
+      ],
+      "region": "中国大陆",
+      "benefit": "试运营 · 资格/活动待确认",
+      "cost": "公开摘要提到需配购¥30及以上料、订单实付至少¥1；并非单独0元拿料。",
+      "terms": "活动门户仍可访问，搜索规则提到报名通过、每月2次，单次发货可选5款；完整登录态/当前规则未核实，暂列待确认，不保证有名额。",
+      "example": "手上真实采购需求本就满足门槛时，再查看是否报名开放。",
+      "deadline": null,
+      "source": [
+        {
+          "label": "立创商城大航海计划",
+          "url": "https://activity.szlcsc.com/sea_patrol.html"
+        }
+      ],
+      "lastVerified": "2026-12-29",
+      "sourceUpdated": null,
+      "rank": 18,
+      "gate": "报名审核、需搭配物料采购；登录态未核实"
+    },
+    {
+      "id": "pcbway-christmas-2026",
+      "provider": "PCBWay",
+      "title": "圣诞/新年满减券（状态待确认）",
+      "category": "CNC",
+      "status": "unknown",
+      "type": "discount",
+      "payment": "discount",
+      "cadence": "limited",
+      "audience": [
+        "personal",
+        "enterprise"
+      ],
+      "region": "国际站",
+      "benefit": "CNC/3D 满$29减$5",
+      "cost": "另有满$199减$20及全品类满减档位，均不包含运费；不是0元加工。",
+      "terms": "2026活动页面显示9种券与60天有效期，同时静态内容出现活动结束提示；未核实实际领券状态，暂列待确认。每张券每账号限1次。",
+      "example": "有真实 CNC/3D 订单时查看实际页面，不为凑满减增加采购。",
+      "deadline": null,
+      "source": [
+        {
+          "label": "PCBWay 2026圣诞/新年活动",
+          "url": "https://www.pcbway.com/activity/christmas2026.html"
+        }
+      ],
+      "lastVerified": "2026-12-29",
+      "sourceUpdated": null,
+      "rank": 19,
+      "gate": "官方静态页含结束提示；领取状态未确认"
+    },
+    {
+      "id": "jlccnc-black-friday-2026",
+      "provider": "JLCCNC",
+      "title": "2026 Black Friday 优惠（已结束）",
+      "category": "CNC",
+      "status": "expired",
+      "type": "discount",
+      "payment": "discount",
+      "cadence": "limited",
+      "audience": [
+        "personal",
+        "enterprise"
+      ],
+      "region": "国际站",
+      "benefit": "已结束 · 历史活动",
+      "cost": "曾有多品类满减券，以历史券条件为准；不计为当前可领取。",
+      "terms": "官方活动期间为2026-11-18至12-02（ET）；已过期，保留以便避免旧活动误传。已经领取券是否仍有效需看自己的券面。",
+      "example": "历史记录，不建议根据旧页面重新领取或支付订单。",
+      "deadline": "2026-12-02",
+      "source": [
+        {
+          "label": "活动页及明确日期",
+          "url": "https://jlccnc.com/events/black-friday-2026"
+        }
+      ],
+      "lastVerified": "2026-12-29",
+      "sourceUpdated": null,
+      "rank": 20,
+      "gate": "活动 12 月 2 日结束，历史记录"
+    }
+  ]
+}

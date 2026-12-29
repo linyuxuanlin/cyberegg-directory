@@ -1,0 +1,32 @@
+# Cyber Egg / 赛博鸡蛋
+
+> Public directory of official hardware prototyping benefits, maker samples, and research sponsorships. No account access, no redemption, no guarantees. Verify eligibility, real cost and current terms with each provider.
+
+- [Directory](https://cyberegg.wiki-power.com/): PCB/FPC/SMT/CNC/3D/components/material samples/kits; filter by status, audience, cadence and cost.
+- [Methodology](https://cyberegg.wiki-power.com/method/): evidence and status definitions; active means publicly documented rules only.
+- [Structured JSON](https://cyberegg.wiki-power.com/data.json): stable IDs, verified dates, cost conditions, provider sources and examples.
+- [Sitemap](https://cyberegg.wiki-power.com/sitemap.xml): crawlable static detail pages.
+
+## Official benefit records
+- [每月 2 件免费 CNC 打样](https://cyberegg.wiki-power.com/offer/jlc-cnc-monthly/): 2 件免费 + 8 件特价/月；免费仅指符合活动的加工件；运费另计，螺纹等额外加工可能收费。；STEP/STP 审核；固定工艺；每日 9:00 放额度。状态：规则可查，最后核验 2026-12-29
+- [每月 2 张 PCB 免费打样券](https://cyberegg.wiki-power.com/offer/jlc-pcb-monthly/): 2 张/月 · 板费免；运费通常正常收取；加急、超规格或特殊工艺可能收费。；EDA 原生设计或上月 PCB 实付≥20 元且已发货。状态：规则可查，最后核验 2026-12-29
+- [FPC 新用户免费券 + 100 元券](https://cyberegg.wiki-power.com/offer/jlc-fpc-first/): 1 张免费券 + ¥100 现金券；现金券满0元可用，但两券不可叠加；运费、额外工艺需看结算。；FPC 新客；≤10×10cm、1–4层、5片。状态：规则可查，最后核验 2026-12-29
+- [FPC 老客月度券](https://cyberegg.wiki-power.com/offer/jlc-fpc-recurring/): 1 张/月 · 条件领取；券与加工规格需满足；运费及附加费用结算确认。；老客需 30 次真实好友助力；注意共享额度。状态：规则可查，最后核验 2026-12-29
+- [首参与免费 3D 打样](https://cyberegg.wiki-power.com/offer/jlc-3dp-first/): 1 张 · 合规订单包邮；符合免费订单规格且审核通过时，规则列免费单包邮；不保证所有模型通过。；首次参与；原创功能件；尺寸、厚度与审核限制。状态：规则可查，最后核验 2026-12-29
+- [次月及之后的免费打样券](https://cyberegg.wiki-power.com/offer/jlc-3dp-recurring/): 1 张/月 · 助力条件；合规免费单包邮；高值券二次领取需上月实付订单达到门槛。；100 助力值；高值券复领另需上月实付≥20元。状态：规则可查，最后核验 2026-12-29
+- [200 元内工程塑料免费定制样品](https://cyberegg.wiki-power.com/offer/igus-3dp/): ¥200 研发补贴；含税报价≤¥200全额补贴；更高只减¥200。官方未明确运费承担，需询价确认。；首次、未参加过的企业；实际含税报价。状态：规则可查，最后核验 2026-12-29
+- [PCB + SMT 盲盒加工权益](https://cyberegg.wiki-power.com/offer/jlc-smt-blindbox/): 加工费可能免 · 元件另付；仅在抽/领到对应券且订单匹配时，制板及相应 SMT 加工费减免；元器件及其他费用须核对。；必须获得对应盲盒券；元件费用自付。状态：规则可查，最后核验 2026-12-29
+- [订单内的替代元件免费样品](https://cyberegg.wiki-power.com/offer/lcsc-samples/): 每单≤$10 · 月≤3 SKU；商品金额超过$50才解锁，每单样品价值上限$10，正常订单运费及税费仍看结算。；商品金额>$50，指定 SKU 随订单寄出。状态：规则可查，最后核验 2026-12-29
+- [面向设计工程师的 IC 样品](https://cyberegg.wiki-power.com/offer/ti-samples/): 合格器件少量样品；型号是否支持、数量、运费税费和权限以实际样品页面为准。；真实企业域名账户；首次申请权限并审核。状态：规则可查，最后核验 2026-12-29
+- [合资格客户的免费器件样品](https://cyberegg.wiki-power.com/offer/adi-samples/): 少量免费元件；官方说明样品不收运费；选择其物流清关可维持免费，自行报关可能承担税费。数量因型号而异。；真实企业/高校邮箱；型号、数量、地区审批。状态：规则可查，最后核验 2026-12-29
+- [国际 CNC 新用户券包](https://cyberegg.wiki-power.com/offer/jlccnc-new-user/): 合计 $70 券包（并非现金）；每单券额、门槛、配送地址/支付方式不同；运费税费和加工余款看结算。；国际站新客；具体券取决于地址及支付方式。状态：规则可查，最后核验 2026-12-29
+- [教育项目 PCB/PCBA 赞助](https://cyberegg.wiki-power.com/offer/seeed-fusion-education/): $30–100 项目优惠券；经团队批准才可能获得券；制板、元件、装配、配送等哪些减免以批准内容为准。；真实教师/学生项目，学校邮箱，团队审批。状态：规则可查，最后核验 2026-12-29
+- [非营利和教育 PCB 项目赞助](https://cyberegg.wiki-power.com/offer/pcbway-education/): 审批后可能免 PCB 费；官方明确运费自付，装配非免费但可能折扣；具体金额按项目审查。；教育或真实非营利项目；需项目材料与评审。状态：规则可查，最后核验 2026-12-29
+- [Physical AI 工作坊硬件合作](https://cyberegg.wiki-power.com/offer/seeed-robotics-workshop/): 1 套演示机械臂 + 最多5套借用；合作页列免费展示/教学套件和借用支持；主办方需提供场地、设备及教程/活动内容，配送及审批以方案为准。借用不等于赠送。；真实社群/教育工作坊合作，有场地和组织能力。状态：规则可查，最后核验 2026-12-29
+- [树脂/粉末标准打印材料样件](https://cyberegg.wiki-power.com/offer/formlabs-samples/): 可申请标准样件；厂商提供样件供评估，部分样件免费；是否免费及目的地配送/税费需具体申请确认。非自定义打印。；指定官方材料样件；地区和样品资格需确认。状态：规则可查，最后核验 2026-12-29
+- [纳米钢网免费体验券（待再核实）](https://cyberegg.wiki-power.com/offer/jlc-stencil/): 纳米工艺体验券 · 范围待确认；券仅适用纳米钢网订单；尚未确认是否免整张钢网及运费。；缺少当前完整活动条款，暂不认定免费。状态：待核验，最后核验 2026-12-29
+- [大航海研发免费元器件计划（待查）](https://cyberegg.wiki-power.com/offer/szlcsc-sea-plan/): 试运营 · 资格/活动待确认；公开摘要提到需配购¥30及以上料、订单实付至少¥1；并非单独0元拿料。；报名审核、需搭配物料采购；登录态未核实。状态：待核验，最后核验 2026-12-29
+- [圣诞/新年满减券（状态待确认）](https://cyberegg.wiki-power.com/offer/pcbway-christmas-2026/): CNC/3D 满$29减$5；另有满$199减$20及全品类满减档位，均不包含运费；不是0元加工。；官方静态页含结束提示；领取状态未确认。状态：待核验，最后核验 2026-12-29
+- [2026 Black Friday 优惠（已结束）](https://cyberegg.wiki-power.com/offer/jlccnc-black-friday-2026/): 已结束 · 历史活动；曾有多品类满减券，以历史券条件为准；不计为当前可领取。；活动 12 月 2 日结束，历史记录。状态：已结束，最后核验 2026-12-29
+
+Do not claim free checkout without verifying current eligibility; unknown or expired records must not be presented as active. No personal data or coupon abuse.
