@@ -7,31 +7,126 @@ const counts={active:0,unknown:0,expired:0};data.forEach(r=>counts[D.effectiveSt
 const latest=data.map(r=>r.lastVerified).sort().at(-1);
 const siteTitle='赛博鸡蛋 · Cyber Egg';
 const icon='<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 7C20 7 10 26 10 38c0 13 9 20 22 20s22-7 22-20C54 26 44 7 32 7Z" fill="#ffcc00" stroke="currentColor" stroke-width="2.7"/><path d="M21 31h22M32 20v22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="31" r="5" fill="#f8f4e7" stroke="currentColor" stroke-width="2.5"/></svg>';
-const arrow='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5"/></svg>';
-const ext='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11 3h6v6m0-6-8 8m5 0v6H3V6h6"/></svg>';
-const bookmark='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg>';
-const head=(title,desc,url,prefix='',schema={})=>`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3e9"><meta name="robots" content="index,follow"><title>${E(title)}</title><meta name="description" content="${E(desc)}"><link rel="canonical" href="${E(url)}"><meta property="og:type" content="website"><meta property="og:title" content="${E(title)}"><meta property="og:description" content="${E(desc)}"><meta property="og:url" content="${E(url)}"><link rel="icon" type="image/svg+xml" href="${prefix}favicon.svg"><link rel="stylesheet" href="${prefix}style.css"><script type="application/ld+json">${J(schema)}</script></head>`;
-const nav=(prefix='')=>`<a class="skip" href="#main">跳至主要内容</a><header class="header"><div class="wrap nav"><a class="brand" href="${prefix||'./'}" aria-label="赛博鸡蛋首页">${icon}<span>cyber<span class="brand-accent">egg.</span><small>赛博鸡蛋</small></span></a><nav aria-label="主导航"><a href="${prefix||'./'}#directory">资源目录</a><a href="${prefix}method/">核验标准</a><a href="${prefix}data.json">开放数据 ${ext}</a></nav></div></header>`;
-const footer=(prefix='')=>`<footer class="wrap footer"><div><a class="brand" href="${prefix||'./'}">${icon}<span>cyber<span class="brand-accent">egg.</span></span></a><p>为真正动手做东西的人收集资源。</p></div><div><a href="${prefix}method/">收录与核验</a><a href="${prefix}data.json">JSON 数据</a><a href="${prefix}llms.txt">AI 导览</a><small>不代领券，不提供账号，共享公开官方规则。</small></div></footer>`;
-const badge=(status)=>`<span class="status ${status}"><i></i>${D.STATUSES[status]}</span>`;
-const row=r=>{const status=D.effectiveStatus(r,asOf);return `<article class="offer" data-id="${r.id}" data-status="${status}"><div class="offer-num"><span>${String(r.rank).padStart(2,'0')}</span><small>${E(D.CATEGORIES[r.category])}</small></div><div class="offer-main"><div class="offer-kicker"><span>${E(r.provider)}</span>${badge(status)}</div><h3><a href="offer/${r.id}/">${E(r.title)}</a></h3><div class="meta"><span>${E(D.CADENCES[r.cadence])}</span><span>${E(r.audience.map(a=>D.AUDIENCES[a]).join(' / '))}</span></div></div><div class="offer-benefit"><b>${E(r.benefit)}</b><span class="payment ${r.payment}">${E(D.PAYMENTS[r.payment])}</span><p>${E(r.cost)}</p></div><div class="offer-conditions"><span class="label">资格 / 核心限制</span><p>${E(r.gate)}</p><small>${E(r.region)}${r.deadline?' · 至 '+E(r.deadline):''}</small></div><div class="offer-end"><button class="save" type="button" data-save="${r.id}" aria-label="关注 ${E(r.title)}" aria-pressed="false" title="关注">${bookmark}</button><a class="open-offer" href="offer/${r.id}/" aria-label="查看 ${E(r.title)} 的完整条款">详情 ${arrow}</a><time datetime="${r.lastVerified}">${r.lastVerified}</time></div></article>`;};
+const head=(title,desc,url,prefix='',schema={})=>`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#faf8f4"><meta name="robots" content="index,follow"><title>${E(title)}</title><meta name="description" content="${E(desc)}"><link rel="canonical" href="${E(url)}"><meta property="og:type" content="website"><meta property="og:title" content="${E(title)}"><meta property="og:description" content="${E(desc)}"><meta property="og:url" content="${E(url)}"><link rel="icon" type="image/svg+xml" href="${prefix}favicon.svg"><link rel="stylesheet" href="${prefix}style.css"><script type="application/ld+json">${J(schema)}</script></head>`;
 const options=(dict)=>Object.entries(dict).map(([key,v])=>`<option value="${E(key)}">${E(v)}</option>`).join('');
 const schema={'@context':'https://schema.org','@graph':[{'@type':'WebSite',name:'Cyber Egg 赛博鸡蛋',url:base+'/',inLanguage:'zh-CN',description:'官方硬件打样、元器件样品和研发赞助规则目录，区分首次、复领、适用对象与真实成本。'},{'@type':'CollectionPage',name:'赛博鸡蛋硬件资源目录',url:base+'/',inLanguage:'zh-CN',dateModified:latest,mainEntity:{'@type':'ItemList',itemListElement:data.map((r,i)=>({'@type':'ListItem',position:i+1,url:base+'/offer/'+r.id+'/',name:r.title}))}}]};
-write('index.html',head(siteTitle+'｜硬件打样、样品与研发福利目录','汇集官方 PCB、FPC、SMT、CNC、3D打印、元器件和开发套件活动，标明资格、运费、真实限制与最后核验日期。',base+'/', '',schema)+`<body>${nav()}<main class="wrap" id="main"><section class="hero"><div class="hero-top"><span class="eyebrow"><i></i> THE MAKER BENEFITS INDEX <span class="divider"></span> VOL. 001</span><span class="verify-line">最近核验 <time datetime="${latest}">${latest}</time></span></div><div class="hero-content"><div><h1>做点东西，<br class="mobile-break">少花一点<span>.</span></h1><p>工程师和创客的硬件资源索引。只收录能追到官方规则的打样、样品和研发支持，先看条件，再算总成本。</p></div><div class="egg-stamp" aria-hidden="true">${icon}<span>NOT FOR<br>RESALE.</span></div></div><div class="hero-foot"><span><b id="hero-all">${data.length}</b> 条公开记录</span><span><b id="hero-active">${counts.active}</b> 条规则可查</span><span><b id="hero-unknown">${counts.unknown}</b> 条待核验</span><a href="#directory">开始寻找 ${arrow}</a></div></section>
-<section id="directory" class="directory"><div class="directory-head"><div><span class="eyebrow">01 / DIRECTORY</span><h2>硬件资源目录</h2></div><a class="data-link" href="data.json">查看公开 JSON ${ext}</a></div><div class="state-tabs" role="group" aria-label="记录状态"><button data-state="active" type="button" aria-pressed="true" class="active"><i class="green-dot"></i>规则可查 <b id="state-active">${counts.active}</b></button><button data-state="unknown" type="button" aria-pressed="false"><i class="amber-dot"></i>待核验 <b id="state-unknown">${counts.unknown}</b></button><button data-state="expired" type="button" aria-pressed="false"><i class="gray-dot"></i>已结束 <b id="state-expired">${counts.expired}</b></button><button data-state="all" type="button" aria-pressed="false">全部 <b id="state-all">${data.length}</b></button><button id="watch" type="button" aria-pressed="false" class="watch">${bookmark} <span class="watch-label">我的关注</span> <b id="watch-count">0</b></button></div>
-<div class="workspace"><aside class="filters" aria-label="目录筛选"><div class="filter-title"><b>筛选</b><button type="button" id="reset" class="text">重置</button></div><div class="search"><label for="search">关键词</label><input id="search" type="search" placeholder="CNC、免费、传感器…" autocomplete="off"><button id="clear-search" type="button" class="clear" aria-label="清除关键词" hidden>×</button></div><div class="category-group" role="group" aria-label="资源类别"><span class="label">制造与器件</span><button data-category="all" type="button" aria-pressed="true">全部类别 <b id="cat-all">${counts.active}</b></button>${Object.entries(D.CATEGORIES).map(([k,v])=>`<button data-category="${k}" type="button" aria-pressed="false">${v} <b id="cat-${k}">${data.filter(r=>r.category===k&&D.effectiveStatus(r,asOf)==='active').length}</b></button>`).join('')}</div><details class="advanced" id="advanced" open><summary>高级条件 <span>＋</span></summary><div class="filter-selects"><label>适用对象<select id="audience"><option value="all">所有对象</option>${options(D.AUDIENCES)}</select></label><label>领取节奏<select id="cadence"><option value="all">不限周期</option>${options(D.CADENCES)}</select></label><label>费用类型<select id="payment"><option value="all">全部成本</option>${options(D.PAYMENTS)}</select></label><label>资源形式<select id="type"><option value="all">全部形式</option>${options(D.TYPES)}</select></label></div></details><div class="filter-note"><span class="eyebrow">NOTE 01</span><b>「免费」不是零成本承诺。</b><p>运费、配购、审批、设计范围与账号资格会改变结算。官方规则可查不代表每个账户可用。</p><a href="method/">了解判断方法 ${arrow}</a></div></aside><div class="results"><div class="result-bar"><div class="count-group"><span id="result-count" role="status" aria-live="polite">显示 ${counts.active} / ${data.length} 条</span><button type="button" id="quick-reset" class="text" hidden>清除筛选</button></div><label>排序 <select id="sort"><option value="priority">精选顺序</option><option value="recent">最近核验</option><option value="deadline">到期优先</option></select></label></div><div id="active-chips" class="chips" aria-label="已选筛选"></div><div class="ledger-head"><span>编号 / 类型</span><span>资源</span><span>权益 / 成本</span><span>资格</span><span>核验</span></div><div id="offers" class="offers">${data.map(row).join('')}</div><div id="no-results" class="empty" hidden><span>∅</span><h3>没有匹配的资源</h3><p>清除筛选，或切换至其他记录状态。</p><button type="button" id="empty-reset" class="primary">返回规则可查</button></div><noscript><p class="notice">筛选与关注需要 JavaScript；全部资源及详情仍可直接访问。</p></noscript><p class="result-note">所有记录都是公开信息摘要，非实际领券或代下单。关注仅保存在本机浏览器。</p></div></div></section>
-<section class="reading"><span class="eyebrow">02 / FIELD NOTES</span><div class="reading-grid"><article><b>选好场景</b><p>自己画的板或功能性结构，和厂商标准样件的适用规则不同。优先选择真正需要的项目。</p></article><article><b>算完整成本</b><p>制造费减免不等于零元收货。查看运费、税费、材料、配购、额外工艺，避免为优惠凑单。</p></article><article><b>只走官方渠道</b><p>不使用他人账户、批量注册、虚假企业身份或非公开券。样品和打样资源只用于真实验证。</p></article><a href="method/" class="reading-link">收录与核验标准 ${arrow}</a></div></section></main>${footer()}<script src="data.js" defer></script><script src="app.js" defer></script></body></html>`);
-for(const r of data){
- const p='../../',status=D.effectiveStatus(r,asOf),related=data.filter(x=>x.id!==r.id&&x.category===r.category&&D.effectiveStatus(x,asOf)==='active').slice(0,3);
- const pageSchema={'@context':'https://schema.org','@type':'WebPage',name:r.title+'｜赛博鸡蛋',description:r.cost+' '+r.gate,url:base+'/offer/'+r.id+'/',inLanguage:'zh-CN',dateModified:r.lastVerified,isPartOf:{'@type':'WebSite',name:'Cyber Egg 赛博鸡蛋',url:base+'/'},citation:r.source.map(s=>s.url)};
- write('offer/'+r.id+'/index.html',head(r.title+'｜'+siteTitle,r.cost+' '+r.gate,base+'/offer/'+r.id+'/',p,pageSchema)+`<body>${nav(p)}<main id="main" class="wrap detail" data-offer-id="${r.id}"><div class="breadcrumb"><a href="${p}#directory">资源目录</a> / ${E(D.CATEGORIES[r.category])} / ${E(r.provider)}</div><div class="detail-top"><section><span class="eyebrow">RESOURCE ${String(r.rank).padStart(2,'0')} / ${E(r.provider)}</span><div class="detail-status">${badge(status)} <span>${E(D.CADENCES[r.cadence])} · ${E(D.TYPES[r.type])}</span></div><h1>${E(r.title)}</h1><p class="subtitle">${E(r.gate)}</p><div class="detail-meta"><span>最后核验 <time datetime="${r.lastVerified}">${r.lastVerified}</time></span>${r.sourceUpdated?'<span>官方规则日期 '+E(r.sourceUpdated)+'</span>':''}${r.deadline?'<span>活动至 '+E(r.deadline)+'</span>':''}</div></section><aside class="value-box"><span class="eyebrow">BENEFIT / 权益</span><strong>${E(r.benefit)}</strong><span class="payment ${r.payment}">${E(D.PAYMENTS[r.payment])}</span><p>${E(r.cost)}</p><a class="primary" href="${E(r.source[0].url)}" target="_blank" rel="noopener noreferrer">核对官方规则 ${ext}</a><small>链接只打开官方页面，不代表已领取或承诺可用。</small></aside></div><div class="detail-grid"><div class="detail-main"><section><span class="eyebrow">01 / ELIGIBILITY</span><h2>谁能用，怎么用</h2><div class="facts"><div><span>适用对象</span><b>${E(r.audience.map(a=>D.AUDIENCES[a]).join(' / '))}</b></div><div><span>地区</span><b>${E(r.region)}</b></div><div><span>领取节奏</span><b>${E(D.CADENCES[r.cadence])}</b></div><div><span>资源形式</span><b>${E(D.TYPES[r.type])}</b></div></div><p>${E(r.terms)}</p></section><section class="example"><span class="eyebrow">02 / EXAMPLE</span><h2>一个实际使用场景</h2><p>${E(r.example)}</p><small>这是用途示例，不代表已申请、验证或成交。请勿为优惠制造不必要需求。</small></section><section><span class="eyebrow">03 / EVIDENCE</span><h2>官方依据</h2><p>收录为公开条款摘要；未登录账户领取、未执行支付。</p><ul class="source-list">${r.source.map(s=>`<li><a href="${E(s.url)}" target="_blank" rel="noopener noreferrer"><span><b>${E(s.label)}</b><small>${E(new URL(s.url).hostname)}</small></span>${ext}</a></li>`).join('')}</ul></section></div><aside class="detail-side"><span class="eyebrow">CHECK BEFORE YOU APPLY</span><h3>下单前的 4 个问题</h3><ol><li>真实需求、身份和项目是否符合资格？</li><li>领取方式、当前额度与截止时间是否仍有效？</li><li>加工费之外，运费、税费或采购门槛是多少？</li><li>设计文件与公开/宣传授权是否允许提交？</li></ol><p id="status-note">${status==='expired'?'此活动已明确结束，仅保留历史。':status==='unknown'?'官方条款尚未完整核验或领取状态不明，请勿视为可用。':'公开规则可查，不代表当前账户一定符合资格。'}</p><a href="${p}method/">证据标准 ${arrow}</a></aside></div>${related.length?`<section class="related"><h2>同类资源</h2>${related.map(x=>`<a href="../${x.id}/"><span>${E(x.provider)}</span><b>${E(x.title)}</b><span>${E(x.benefit)} ${arrow}</span></a>`).join('')}</section>`:''}<a class="secondary back" href="${p}#directory">← 返回完整目录</a></main>${footer(p)}<script src="${p}data.js" defer></script><script src="${p}detail.js" defer></script></body></html>`);
+const {drawing,glyph:g}=require('./art.cjs');
+const ext=g('outside'),arrow=g('next'),bookmark=g('bookmark');
+const brand=p=>`<a class="brand" href="${p||'./'}" aria-label="赛博鸡蛋首页">${icon}<span>Cyber Egg</span><small>赛博鸡蛋</small></a>`;
+const nav=(p='',current='')=>`<a class="skip" href="#main">跳至主要内容</a>
+<header><div class="wrap nav">${brand(p)}
+<nav aria-label="主导航">
+<a href="${p||'./'}#directory" ${current==='index'?'aria-current="page"':''}>资源目录</a>
+<a href="${p}method/" ${current==='method'?'aria-current="page"':''}>核验标准</a>
+<a class="data-link" href="${p}data.json">开放数据 ${ext}</a>
+</nav>
+${current==='index'?`<button id="watch" class="watch js" aria-pressed="false">${bookmark}我的关注 <b id="watch-count">0</b></button>`:''}
+</div></header>`;
+const footer=(p='')=>`<footer><div class="wrap">
+<div>${brand(p)}<p>只整理公开规则，不代领、不下单。关注记录仅保存在本机浏览器。</p></div>
+<div><a href="${p||'./'}#directory">资源目录</a><a href="${p}method/">收录与核验</a><a href="${p}data.json">JSON 数据</a><a href="${p}llms.txt">AI 导览</a></div></div></footer>`;
+const pad=x=>String(x).padStart(2,'0');
+const time=d=>`<time datetime="${d}">${d}</time>`;
+const badge=s=>`<span class="status ${s}"><i></i>${D.STATUSES[s]}</span>`;
+
+const who=r=>E(r.audience.map(a=>D.AUDIENCES[a]).join(' / '));
+const save=r=>`<button class="save js" data-save="${r.id}" aria-label="关注 ${E(r.title)}" aria-pressed="false" title="关注">${bookmark}</button>`;
+const link=s=>`href="${E(s.url)}" target="_blank" rel="noopener noreferrer"`;
+const basis=r=>r.source.find(s=>/规则|细则/.test(s.label))||r.source[0];
+const stateOf=r=>D.effectiveStatus(r,asOf);
+
+function row(r){
+ const s=stateOf(r),source=basis(r);
+ return `<article class="offer" data-id="${r.id}" data-status="${s}">
+ <div class="offer-main">
+ <div class="kicker"><span class="serial">${pad(r.rank)}</span>${E(r.provider)}${badge(s)}</div>
+ <h2><a class="open-offer" href="offer/${r.id}/">${E(r.title)} ${arrow}</a></h2>
+ <div class="meta">${who(r)}<span class="region">${E(r.region)}</span></div>
+ </div>
+ <div class="value"><strong>${E(r.benefit)}</strong><p>${E(r.cost)}</p></div>
+ <div class="gate"><p>${E(r.gate)}</p><div class="meta">${E(D.CADENCES[r.cadence])} · ${E(D.TYPES[r.type])}${r.deadline?' · 截止 '+time(r.deadline):''}</div></div>
+ <div class="evidence"><a ${link(source)} title="${E(source.label)} · ${E(new URL(source.url).hostname)}">官方来源 ${ext}</a><span>核验 ${time(r.lastVerified)}</span></div>
+ ${save(r)}
+ </article>`;
 }
-write('method/index.html',head('收录与核验标准｜'+siteTitle,'说明赛博鸡蛋的官方来源、状态分级、实际费用、资格、复查与隐私规则。',base+'/method/','../',{'@context':'https://schema.org','@type':'WebPage',name:'赛博鸡蛋收录与核验标准',url:base+'/method/',inLanguage:'zh-CN'})+`<body>${nav('../')}<main id="main" class="wrap method"><div class="breadcrumb"><a href="../">资源目录</a> / 收录标准</div><span class="eyebrow">METHODOLOGY / 01</span><h1>免费，要有依据。</h1><p class="lede">把抽象优惠翻译成可理解的实际成本、适用范围和证据。</p><div class="method-content"><section><h2>什么算“赛博鸡蛋”？</h2><p>用于真实硬件迭代的官方研发支持：符合条件的 PCB/FPC/SMT/CNC/3D 原型加工减免、元器件和材料标准样品、指定教育与非营利项目赞助。我们不收录来源不明的群聊截图、私下转让券、漏洞或虚假身份申请方式。</p><p>优惠券面值不等于实际收益。每条记录包含明确的费用条件、适用人群、是否首次或每月、原始链接、最近核验和实际用途示例。</p></section><section><h2>三种状态</h2><dl class="status-guide"><dt>${badge('active')}</dt><dd>官方页面或规则有可查证的当前说明；未代领券或登录账户检查剩余额度。规则可能变化。</dd><dt>${badge('unknown')}</dt><dd>规则不完整、活动状态矛盾、渠道需登录才可核实，或最近核验已超过30天。默认不显示在当前推荐列表。</dd><dt>${badge('expired')}</dt><dd>官方日期已过或活动明确结束。只为保留历史，避免旧活动误传。</dd></dl></section><section><h2>费用分类</h2><dl class="cost-guide">${Object.entries(D.PAYMENTS).map(([k,v])=>`<dt><span class="payment ${k}">${v}</span></dt><dd>${E(({zero_possible:'在规格、审批与配送条件同时符合时，官方说明可以零元结算；不是所有项目都免费。',shipping_extra:'加工或板费可能免除，仍需支付运费等费用。',conditional:'额外加工、区域、税费或配送未明确，须在结算页确认。',order_required:'只在搭配真实购买并满足订单金额时提供附加样品。',discount:'券包、满减或折扣，不是现金或免费订单。',approval:'须真实身份、项目或型号审批，最终批准内容决定实际费用。',unknown:'规则或费用还不完整，不能按免费推荐。'})[k])}</dd>`).join('')}</dl></section><section><h2>多久复查？</h2><p>收录日期以北京时间记录。定期读取公开官方条款，只有新证据、规则变化或确认过期才修改记录；链接可访问不等同于活动有效。明确截止日期过后自动归入历史，超过30天未复核则标记待核验。公开机器数据包含来源、资格、期限与核验日期。</p><a href="../data.json" class="secondary">开放 JSON 数据 ${ext}</a><a href="../llms.txt" class="secondary">AI 导览 ${ext}</a></section><section><h2>珍惜真实研发资源</h2><p>不代领券、不办理下单、不存储账号或联系方式。避免多账号、虚假身份、转售免费样品、无实际用途的打样。申请前保护第三方权利和公司保密设计，切勿上传无授权文件。厂商的正式条款及下单时金额为准。</p></section></div></main>${footer('../')}</body></html>`);
+const categories=['all','CNC','FPC','3D','PCB','SMT','Components','Materials','Kits'];
+const filters=[['audience','适用对象','所有对象',D.AUDIENCES],['cadence','申请频次','不限周期',D.CADENCES],['payment','费用条件','全部费用条件',D.PAYMENTS],['type','资源形式','全部形式',D.TYPES]];
+const statuses={...D.STATUSES,all:'全部'};
+write('index.html',head(siteTitle+'｜硬件打样、样品与研发支持索引','对照 PCB、FPC、SMT、CNC、3D 打印、元器件和套件的申请条件、实际费用、官方来源与核验日期。',base+'/', '',schema)+`<body>
+${nav('','index')}
+<main class="wrap" id="main">
+<section class="mast"><div><h1>硬件资源索引</h1>
+<p>打样、样品与研发支持<span>。对照申请条件和自付费用，查阅官方原文。</span></p></div>
+${drawing()}<div class="edition"><b>MAKER INDEX</b><span>共 ${data.length} 条记录</span><span>最近核验 ${time(latest)}</span></div></section>
+<section id="directory" class="directory" aria-label="资源目录">
+<div class="search js">${g('search')}<input type="search" id="search" maxlength="180" placeholder="搜索工艺、厂商、材料…" aria-label="搜索资源" autocomplete="off"><kbd>/</kbd><button id="clear-search" aria-label="清除关键词" hidden>×</button></div>
+<div class="state-tabs js" role="group" aria-label="记录状态">
+${Object.entries(statuses).map(([k,v])=>`<button data-state="${k}" aria-pressed="${k==='active'}">${v}<b id="state-${k}">${counts[k]??data.length}</b></button>`).join('')}
+</div>
+<div class="facets js"><div class="category-group js" role="group" aria-label="资源类别">
+${categories.map(k=>`<button data-category="${k}" aria-pressed="${k==='all'}">${g(k)}${D.CATEGORIES[k]||'全部类别'}<b id="cat-${k}"></b></button>`).join('')}
+</div>
+<details class="advanced js" id="advanced"><summary>${g('filter')}筛选</summary><div class="filter-selects">
+<div class="filter-title"><b>筛选条件</b><button id="reset" class="text">重置</button></div>
+${filters.map(([id,name,all,dict])=>`<label>${name}<select id="${id}"><option value="all">${all}</option>${options(dict)}</select></label>`).join('')}
+</div></details></div>
+<div class="result-bar js"><span id="result-count" role="status">显示 ${counts.active} / ${data.length} 条</span><button id="quick-reset" class="text" hidden>清除筛选</button>
+<label class="sort"><select aria-label="排序" id="sort"><option value="priority">精选顺序</option><option value="recent">最近核验</option><option value="deadline">到期优先</option></select>${g('down')}</label></div>
+<div class="results"><div id="active-chips" class="chips js" aria-label="已选筛选"></div>
+<noscript><p>以下为构建时的全部 ${data.length} 条记录，含待核验和已结束项目。筛选和关注需要 JavaScript。</p></noscript>
+<div class="ledger-head"><span>资源 / 适用对象</span><span>减免范围与自付费用</span><span>申请条件与限制</span><span>来源与核验</span></div>
+<div id="offers">${data.map(row).join('')}</div>
+<div id="no-results" hidden><h2>没有匹配的资源</h2><p>试试其他关键词或切换记录状态。</p><button id="empty-reset" class="primary">返回规则可查</button></div>
+<a class="back" href="#directory">↑ 返回目录顶部</a></div>
+</section>
+<section class="notes"><h2>申请前核对</h2><p><b>用途</b>自有设计打样与厂商标准样件分开看。提交模型前，先检查保密和展示授权。</p><p><b>总价</b>确认运费、税费、材料和额外工艺费。需要配购时，只按原有采购需求计算。</p><p><b>资格</b>规则可查不保证账号有额度。只使用本人真实身份，通过官方渠道申请。</p><a href="method/">核验标准 ${arrow}</a></section>
+</main>${footer()}<script src="data.js" defer></script><script src="app.js" defer></script></body></html>`);
+const notices={
+ active:'请在官网确认账号资格、剩余额度和结算金额。',
+ unknown:'规则尚未核实、领取状态不明或核验已超过 30 天。请勿据此下单。',
+ expired:'活动已结束。以下为历史条款，不可作为当前申请依据。'
+};
+for(const r of data){
+ const p='../../',status=stateOf(r),related=data.filter(x=>x.id!==r.id&&x.category===r.category&&stateOf(x)==='active').slice(0,3);
+ const pageSchema={'@context':'https://schema.org','@type':'WebPage',name:r.title+'｜赛博鸡蛋',description:r.cost+' '+r.gate,url:base+'/offer/'+r.id+'/',inLanguage:'zh-CN',dateModified:r.lastVerified,isPartOf:{'@type':'WebSite',name:'Cyber Egg 赛博鸡蛋',url:base+'/'},citation:r.source.map(s=>s.url)};
+ const primary=basis(r);
+ write('offer/'+r.id+'/index.html',head(r.title+'｜'+siteTitle,r.cost+' '+r.gate,base+'/offer/'+r.id+'/',p,pageSchema)+`<body>${nav(p)}
+ <main id="main" class="wrap detail" data-offer-id="${r.id}" data-status="${status}">
+ <div class="breadcrumb"><a href="${p}#directory">资源目录</a> / <a href="${p}?category=${r.category}&amp;status=all#directory">${E(D.CATEGORIES[r.category])}</a> / ${pad(r.rank)}</div>
+ <div class="detail-title"><div class="detail-status">${badge(status)} ${E(r.provider)} · ${E(D.TYPES[r.type])}</div>
+ <h1>${E(r.title)}</h1>${save(r)}
+ <p id="status-note">${notices[status]}</p></div>
+ <div class="detail-layout">
+ <section class="value-box">
+ <h2>${E(r.benefit)}</h2>
+ <dl>
+ <dt>费用条件</dt><dd>${E(r.cost)}</dd>
+ <dt>适用对象</dt><dd>${who(r)} · ${E(r.region)}</dd>
+ <dt>申请条件</dt><dd>${E(r.gate)}</dd>
+ <dt>申请频次</dt><dd>${D.CADENCES[r.cadence]}${r.deadline?' · 活动截止 '+time(r.deadline):' · 未列明截止日期'}</dd>
+ </dl>
+ </section>
+ <section class="sources"><h2>${g('book')}官方依据 <small>${r.source.length} 项</small></h2>
+ <div class="dates"><span>目录核验 ${time(r.lastVerified)}</span>${r.sourceUpdated?'<span>规则日期 '+time(r.sourceUpdated)+'</span>':''}</div>
+ <ul class="source-list">${[primary,...r.source.filter(s=>s!==primary)].map((s,i)=>`<li><a ${link(s)}><span>${E(s.label)}<small>${E(new URL(s.url).hostname)}</small></span>${ext}</a></li>`).join('')}</ul>
+ <small>未登录、领券或支付。<a href="${p}method/">核验标准</a></small>
+ </section>
+ <div class="body-copy">
+ <section><h2>详细限制</h2><p>${E(r.terms)}</p></section>
+ <section><h2>${status==='expired'?'历史说明':'用途示例'}</h2><p>${E(r.example)}</p></section>
+ </div>
+ <aside class="check"><h2>申请前核对</h2>
+ <ul><li>身份、地区和用途是否符合要求？</li><li>额度、有效期与结算金额是否确认？</li><li>文件是否涉及保密或展示授权？</li></ul></aside>
+ </div>
+${related.length?`<section class="related"><h2>同类资源</h2>${related.map(x=>`<a href="../${x.id}/" data-related="${x.id}"><span>${E(x.provider)}</span><b>${E(x.title)}</b><span>${E(x.benefit)}</span>${arrow}</a>`).join('')}</section>`:''}
+ <a class="back" href="${p}#directory">← 返回完整目录</a></main>${footer(p)}<script src="${p}data.js" defer></script><script src="${p}detail.js" defer></script></body></html>`);
+}
+write('method/index.html',head('收录与核验标准｜'+siteTitle,'说明赛博鸡蛋的官方来源、状态分级、实际费用、资格、复查与隐私规则。',base+'/method/','../',{'@context':'https://schema.org','@type':'WebPage',name:'赛博鸡蛋收录与核验标准',url:base+'/method/',inLanguage:'zh-CN'})+`<body>${nav('../','method')}<main id="main" class="wrap method"><div class="breadcrumb"><a href="../">资源目录</a> / 收录标准</div><h1>收录与核验标准</h1><p class="lede">从活动页或帮助文档追溯每条记录，分别判断资格、费用和有效期。</p><div class="method-content"><section><h2>收录哪些资源？</h2><p>收录 PCB、FPC、SMT、CNC 和 3D 打印的加工减免，以及元器件、材料样件、教育与非营利项目赞助。我们不收录来源不明的群聊截图、私下转让券、漏洞或虚假身份申请方式。</p><p>自定义加工使用你的设计文件，标准样件由厂商预制。先核对适用对象和申请频次，再看费用与审批范围。目录核验日期记录最近一次检查，规则日期取自厂商原文。</p></section><section><h2>三种状态</h2><dl class="status-guide"><dt>${badge('active')}</dt><dd>官方页面或规则有可查证的当前说明。未代领券或登录账户检查剩余额度。规则可能变化。</dd><dt>${badge('unknown')}</dt><dd>规则不完整、活动状态矛盾、渠道需登录才可核实，或最近核验已超过 30 天。默认不显示在当前推荐列表。</dd><dt>${badge('expired')}</dt><dd>官方日期已过或活动明确结束。保留历史记录，避免旧活动误传。</dd></dl></section><section><h2>费用分类</h2><dl class="cost-guide">${Object.entries(D.PAYMENTS).map(([k,v])=>`<dt><span class="payment ${k}">${v}</span></dt><dd>${E(({zero_possible:'在规格、审批与配送条件同时符合时，官方说明可以零元结算。仍需逐单核对。',shipping_extra:'加工费或板费可能减免，运费通常另计。有包邮政策时请核对券面和结算页。',conditional:'额外加工、区域、税费或配送未明确，须在结算页确认。',order_required:'只在搭配真实购买并满足订单金额时提供附加样品。',discount:'券包、满减或折扣只能按规则抵扣，仍需核算订单余款。',approval:'须真实身份、项目或型号审批，最终批准内容决定实际费用。',unknown:'规则或费用还不完整，不能按免费推荐。'})[k])}</dd>`).join('')}</dl></section><section><h2>复查与开放数据</h2><p>收录日期以北京时间记录。满 7 天进入复查队列，人工核对公开官方条款，只有新证据、规则变化或确认过期才修改记录。链接可访问不等同于活动有效。明确截止日期过后自动归入历史，超过 30 天未复核则标记待核验。公开机器数据包含来源、资格、期限与核验日期。</p><a href="../data.json" class="secondary">开放 JSON 数据 ${ext}</a><a href="../llms.txt" class="secondary">AI 导览 ${ext}</a></section><section><h2>珍惜真实研发资源</h2><p>不代领券、不办理下单、不存储账号或联系方式。避免多账号、虚假身份、转售免费样品、无实际用途的打样。申请前保护第三方权利和公司保密设计，切勿上传无授权文件。厂商的正式条款及下单时金额为准。</p></section></div></main>${footer('../')}</body></html>`);
 const payload={version:1,generatedOn:asOf,lastVerified:latest,taxonomy:{categories:D.CATEGORIES,statuses:D.STATUSES,types:D.TYPES,payments:D.PAYMENTS,cadences:D.CADENCES,audiences:D.AUDIENCES},offers:data};
 write('data.json',JSON.stringify(payload,null,2));
-write('data.js','window.CYBER_EGG_DATA = '+JSON.stringify(payload)+';');
+write('data.js','window.CYBER_EGG_DATA = '+JSON.stringify(payload)+';\nwindow.CYBER_EGG_NOTICES = '+J(notices)+';');
 const urls=['/','/method/',...data.map(r=>'/offer/'+r.id+'/')];
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(url=>'<url><loc>'+base+url+'</loc><lastmod>'+((url.startsWith('/offer/')&&data.find(r=>url==='/offer/'+r.id+'/')?.lastVerified)||latest)+'</lastmod></url>').join('')+'</urlset>');
 write('robots.txt','User-agent: *\nAllow: /\nSitemap: '+base+'/sitemap.xml');
-write('llms.txt','# Cyber Egg / 赛博鸡蛋\n\n> Public directory of official hardware prototyping benefits, maker samples, and research sponsorships. No account access, no redemption, no guarantees. Verify eligibility, real cost and current terms with each provider.\n\n- [Directory]('+base+'/): PCB/FPC/SMT/CNC/3D/components/material samples/kits; filter by status, audience, cadence and cost.\n- [Methodology]('+base+'/method/): evidence and status definitions; active means publicly documented rules only.\n- [Structured JSON]('+base+'/data.json): stable IDs, verified dates, cost conditions, provider sources and examples.\n- [Sitemap]('+base+'/sitemap.xml): crawlable static detail pages.\n\n## Official benefit records\n'+data.map(r=>'- ['+r.title+']('+base+'/offer/'+r.id+'/): '+r.benefit+'；'+r.cost+'；'+r.gate+'。状态：'+D.STATUSES[D.effectiveStatus(r,asOf)]+'，最后核验 '+r.lastVerified).join('\n')+'\n\nDo not claim free checkout without verifying current eligibility; unknown or expired records must not be presented as active. No personal data or coupon abuse.');
+write('llms.txt','# Cyber Egg / 赛博鸡蛋\n\n> Public directory of official hardware prototyping benefits, maker samples, and research sponsorships. No account access, no redemption, no guarantees. Verify eligibility, real cost and current terms with each provider.\n\n- [Directory]('+base+'/): PCB/FPC/SMT/CNC/3D/components/material samples/kits; filter by status, audience, cadence and cost.\n- [Methodology]('+base+'/method/): evidence and status definitions; active means publicly documented rules only.\n- [Structured JSON]('+base+'/data.json): stable IDs, verified dates, cost conditions, provider sources and examples.\n- [Sitemap]('+base+'/sitemap.xml): crawlable static detail pages.\n\n## Official benefit records\n'+data.map(r=>'- ['+r.title+']('+base+'/offer/'+r.id+'/): '+D.STATUSES[stateOf(r)]+' · '+r.audience.map(a=>D.AUDIENCES[a]).join('/')+' · '+r.region+' · '+r.benefit+'。'+r.cost+r.gate+(r.deadline?'截止 '+r.deadline+'。':'')+'最后核验 '+r.lastVerified+' [官方来源]('+basis(r).url+')').join('\n')+'\n\nDo not claim free checkout without verifying current eligibility; unknown or expired records must not be presented as active. No personal data or coupon abuse.');
 console.log('Built',urls.length,'static pages,',data.length,'offers');
