@@ -27,6 +27,9 @@ const footer=(p='')=>`<footer><div class="wrap">
 <div><a href="${p||'./'}#directory">资源目录</a><a href="${p}method/">收录与核验</a><a href="${p}data.json">JSON 数据</a><a href="${p}llms.txt">AI 导览</a></div></div></footer>`;
 const pad=x=>String(x).padStart(2,'0');
 const time=d=>`<time datetime="${d}">${d}</time>`;
+const nearDeadline=r=>r.deadline&&r.deadline>=asOf&&(Date.parse(r.deadline)-Date.parse(asOf))/86400000<=7;
+const needsReview=r=>(Date.parse(asOf)-Date.parse(r.lastVerified))/86400000>=7;
+const deadline=r=>`<span class="deadline${nearDeadline(r)?' imminent':''}">截止 ${time(r.deadline)}${nearDeadline(r)?' · 临近':''}</span>`;
 const badge=s=>`<span class="status ${s}"><i></i>${D.STATUSES[s]}</span>`;
 
 const who=r=>E(r.audience.map(a=>D.AUDIENCES[a]).join(' / '));
@@ -37,15 +40,15 @@ const stateOf=r=>D.effectiveStatus(r,asOf);
 
 function row(r){
  const s=stateOf(r),source=basis(r);
- return `<article class="offer" data-id="${r.id}" data-status="${s}">
+ return `<article class="offer" data-id="${r.id}" data-status="${s}" data-payment="${r.payment}">
  <div class="offer-main">
  <div class="kicker"><span class="serial">${pad(r.rank)}</span>${E(r.provider)}${badge(s)}</div>
  <h2><a class="open-offer" href="offer/${r.id}/">${E(r.title)} ${arrow}</a></h2>
  <div class="meta">${who(r)}<span class="region">${E(r.region)}</span></div>
  </div>
- <div class="value"><strong>${E(r.benefit)}</strong><p>${E(r.cost)}</p></div>
- <div class="gate"><p>${E(r.gate)}</p><div class="meta">${E(D.CADENCES[r.cadence])} · ${E(D.TYPES[r.type])}${r.deadline?' · 截止 '+time(r.deadline):''}</div></div>
- <div class="evidence"><a ${link(source)} title="${E(source.label)} · ${E(new URL(source.url).hostname)}">官方来源 ${ext}</a><span>核验 ${time(r.lastVerified)}</span></div>
+ <div class="value"><strong>${E(r.benefit)}</strong><p class="cost-note">${E(r.cost)}</p></div>
+ <div class="gate"><p>${E(r.gate)}</p><div class="meta">${E(D.CADENCES[r.cadence])} · ${E(D.TYPES[r.type])}${r.deadline?' · '+deadline(r):''}</div></div>
+ <div class="evidence"><a ${link(source)} title="${E(source.label)} · ${E(new URL(source.url).hostname)}">官方来源 ${ext}</a><span class="verified${needsReview(r)?' stale':''}">核验 ${time(r.lastVerified)}${needsReview(r)?' · 待复查':''}</span></div>
  ${save(r)}
  </article>`;
 }
@@ -100,14 +103,14 @@ for(const r of data){
  <section class="value-box">
  <h2>${E(r.benefit)}</h2>
  <dl>
- <dt>费用条件</dt><dd>${E(r.cost)}</dd>
+ <dt>费用条件</dt><dd class="cost-note">${E(r.cost)}</dd>
  <dt>适用对象</dt><dd>${who(r)} · ${E(r.region)}</dd>
  <dt>申请条件</dt><dd>${E(r.gate)}</dd>
- <dt>申请频次</dt><dd>${D.CADENCES[r.cadence]}${r.deadline?' · 活动截止 '+time(r.deadline):' · 未列明截止日期'}</dd>
+ <dt>申请频次</dt><dd>${D.CADENCES[r.cadence]}${r.deadline?' · 活动'+deadline(r):' · 未列明截止日期'}</dd>
  </dl>
  </section>
  <section class="sources"><h2>${g('book')}官方依据 <small>${r.source.length} 项</small></h2>
- <div class="dates"><span>目录核验 ${time(r.lastVerified)}</span>${r.sourceUpdated?'<span>规则日期 '+time(r.sourceUpdated)+'</span>':''}</div>
+ <div class="dates"><span class="verified${needsReview(r)?' stale':''}">目录核验 ${time(r.lastVerified)}${needsReview(r)?' · 待复查':''}</span>${r.sourceUpdated?'<span>规则日期 '+time(r.sourceUpdated)+'</span>':''}</div>
  <ul class="source-list">${[primary,...r.source.filter(s=>s!==primary)].map((s,i)=>`<li><a ${link(s)}><span>${E(s.label)}<small>${E(new URL(s.url).hostname)}</small></span>${ext}</a></li>`).join('')}</ul>
  <small>未登录、领券或支付。<a href="${p}method/">核验标准</a></small>
  </section>

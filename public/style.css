@@ -325,3 +325,20 @@ dt{padding-right:24px;color:var(--muted);font-size:13px;padding-top:12px}
  .filter-selects select{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+
+/* Financial conditions and verification are decision data, not fine print. */
+.value .cost-note,.value-box .cost-note{color:#403b32;font-weight:550}
+.offer[data-payment=shipping_extra] .cost-note,
+.offer[data-payment=conditional] .cost-note,
+.offer[data-payment=order_required] .cost-note,
+.offer[data-payment=discount] .cost-note{color:#78501f}
+.verified,.evidence .verified{color:#514b42}
+.verified time{font-weight:550}
+.stale,.evidence .stale,.imminent{color:#875017;font-weight:600}
+@media(max-width:600px){
+ .offer{padding-block:12px 7px;row-gap:4px}
+ .offer h2{margin:2px 0 3px}
+ .value strong{margin:2px 0}
+ .gate{gap:2px}
+ .evidence a{min-height:36px}
+}
