@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "build": "node scripts/build.cjs",
-    "test": "node scripts/test.cjs && node --test scripts/snapshot.test.cjs",
+    "test": "node scripts/test.cjs && node --test scripts/snapshot.test.cjs scripts/upsert.test.cjs",
     "serve": "node scripts/serve.cjs",
     "refresh": "node scripts/refresh-check.cjs"
   },

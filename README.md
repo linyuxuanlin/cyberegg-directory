@@ -59,10 +59,18 @@ Or use the checkout directly with the absolute path to `bin/mcp.cjs` and command
 
 ```sh
 npm run refresh
-node scripts/upsert.cjs /absolute/path/to/verified-record.json
+node scripts/upsert.cjs --preview input.json
+# 核对预览和原始记录后，分别填入该次预览的 baseSha256 和 planSha256
+node scripts/upsert.cjs --apply --expect-base '<baseSha256>' --expect-plan '<planSha256>' input.json
 npm run build
 npm test
 ```
+
+`input.json` 可包含一条完整记录或记录数组。同 ID 整条替换，新 ID 追加。预览只读，不创建锁或临时文件。`counts` 列出新增、更新、未变和合并后总数，`changes` 按 ID 排序，列出操作和排序后的顶层字段名。新增项列出全部字段。沿用原有序列化比较规则，仅调整顶层键顺序也会计为更新，此时字段列表为空。
+
+`baseSha256`、`inputSha256`、`resultSha256` 分别对应原始 `offers.json`、输入和预计写入结果的精确字节。无变更时保留原始字节。`planSha256` 对包含这三个摘要、计数和变更清单的紧凑 JSON 计算 SHA-256。`--apply` 必须同时提供两个各含 64 个十六进制字符的摘要，重新计算匹配后才写入，成功时输出相同报告。即使仅空白变化也要重新预览和核对。摘要只校验版本，已有的同日修正和预览中出现的意外新增项仍需人工核对，原有审查流程不变。
+
+旧式无版本保护的维护调用（legacy unguarded maintenance）`node scripts/upsert.cjs input.json` 仅为兼容保留，直接合并并输出原有计数。两种写入方式共用独占锁 `offers.json.lock`，遇到已有锁即失败，遗留锁不会自动清除。若提示结果已提交但锁清理失败，先核对当前文件摘要及锁状态，不要自动重试。有变更时先写同目录唯一临时文件，再复读输入和基线，最后原子重命名。此机制限于私有、稳定的本地工作目录中遵守同一锁的写入者，无法阻止其他进程在最后检查与重命名之间改写文件。脚本不联网、不审批、不推送、不部署。
 
 - refresh 输出需要复核的记录（7天未核验、待核验或日期状态变化），不自动登录、不代领、不假定网页 HTTP 200 表示活动仍有效。
 - 上新/change: 读取官方最新活动条款，核对活动日期、具体资格、费用与配送，区分实际可0元/加工免运费另计/配购/审核/满减；明确区分用户自定义模型和厂商标准样件，来源无法完整核实标 unknown。lastVerified 必须是实际阅读证据的日期，不能仅探测链接便更新。
