@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-const {once}=require('node:events'), S=require('../scripts/snapshot.cjs'),{parse}=require('./cyberegg.cjs'),pkg=require('../package.json');
+const {once}=require('node:events'), S=require('../scripts/snapshot.cjs'),{parse,reportError}=require('./cyberegg.cjs'),pkg=require('../package.json');
 const empty={type:'object',additionalProperties:false};
 const listing=[
 {name:'search_maker_benefits',description:'Search public maker benefit records, defaults to current effective active status. '+S.caveat,inputSchema:S.querySchema,annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:false}},
@@ -35,7 +35,7 @@ function createHandler(s,previous){
    if(p.name===listing[1].name)return result(S.get(s,a));
    S.args(a,[]);
    if(p.name===listing[2].name)return result(S.metadata(s));
-   if(p.name===listing[3].name){if(!previous)throw Error('Launch with --previous /absolute/previous.json to compare');return result(S.compare(previous,s));}
+   if(p.name===listing[3].name){if(!previous)throw Error('Comparison requires --previous with an absolute snapshot path');return result(S.compare(previous,s));}
    throw Error('Unknown tool');
   }catch(e){return result({error:e.message},true);}
  };
@@ -46,4 +46,4 @@ async function main(){
  const handler=createHandler(S.read(snapshot),previous?S.read(previous):null);
  for await(const f of frames(process.stdin)){const r=handler(f);if(r&&!process.stdout.write(JSON.stringify(r)+'\n'))await once(process.stdout,'drain');}
 }
-main().catch(e=>{console.error(e.message);process.exitCode=1});
+main().catch(reportError);

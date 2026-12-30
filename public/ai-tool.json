@@ -7,7 +7,7 @@
   "data": "https://cyberegg.wiki-power.com/data.json",
   "documentation": "https://github.com/linyuxuanlin/cyberegg-directory#local-cli-and-mcp",
   "transport": "stdio",
-  "setup": "Clone the repository, run npm run build and npm pack, then npm install -g ./cyberegg-directory-0.2.1.tgz. Or run node bin/mcp.cjs from the checkout.",
+  "setup": "Verify cyberegg-directory-0.2.1.tgz against its release SHA-256. From a fresh local directory run npm install --prefix . --offline --ignore-scripts --no-audit --no-fund --no-save /absolute/path/cyberegg-directory-0.2.1.tgz. Use the absolute path to node_modules/.bin/cyberegg-mcp for stdio (serverInfo.name cyberegg). The included snapshot is fixed. Only comparison requires --previous with an absolute public snapshot path. See README for details.",
   "command": "cyberegg-mcp",
   "tools": [
     {

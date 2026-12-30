@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "build": "node scripts/build.cjs",
-    "test": "node scripts/test.cjs && node --test scripts/snapshot.test.cjs scripts/upsert.test.cjs",
+    "test": "node scripts/test.cjs && node --test scripts/snapshot.test.cjs scripts/upsert.test.cjs scripts/package.test.cjs",
     "serve": "node scripts/serve.cjs",
     "refresh": "node scripts/refresh-check.cjs"
   },
@@ -17,7 +17,8 @@
     "cyberegg-mcp": "bin/mcp.cjs"
   },
   "files": [
-    "bin/*.cjs",
+    "bin/cyberegg.cjs",
+    "bin/mcp.cjs",
     "scripts/snapshot.cjs",
     "scripts/data.cjs",
     "public/data.json",
