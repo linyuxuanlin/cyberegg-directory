@@ -1,7 +1,7 @@
 {
   "version": 1,
   "generatedOn": "2026-12-30",
-  "lastVerified": "2026-12-29",
+  "lastVerified": "2026-12-30",
   "taxonomy": {
     "categories": {
       "PCB": "PCB 制板",
@@ -685,12 +685,114 @@
           "url": "https://jlccnc.com/events/black-friday-2026"
         }
       ]
+    },
+    {
+      "id": "jlc-paper-stock-sample",
+      "provider": "嘉立创纸盒",
+      "title": "纸盒现货免费领样",
+      "category": "Materials",
+      "status": "active",
+      "type": "sample",
+      "payment": "zero_possible",
+      "cadence": "first",
+      "audience": [
+        "personal",
+        "enterprise"
+      ],
+      "region": "中国大陆",
+      "benefit": "随机现货纸盒 1 个，官方说明包邮",
+      "gate": "纸盒平台无任何下单记录；须先领现货，再使用定制打样券。",
+      "cost": "官方说明免样品费及运费；结算以实际显示 0 元为准。",
+      "terms": "选现货飞机盒或平口箱，不能指定尺寸或印刷。先用定制打样券就无法再领现货；先领现货仍可申请定制券。实际账号资格尚未检查。",
+      "example": "先验证纸板质地和折叠结构，再设计产品包装。",
+      "deadline": null,
+      "lastVerified": "2026-12-30",
+      "sourceUpdated": "2025-09-30",
+      "rank": 4,
+      "source": [
+        {
+          "label": "官方领样与打样规则、先后顺序",
+          "url": "https://www.jlc.com/portal/server_guide_54703.html"
+        },
+        {
+          "label": "纸盒官网报价入口",
+          "url": "https://www.jlc-zh.com/"
+        }
+      ]
+    },
+    {
+      "id": "jlc-paper-first-custom",
+      "provider": "嘉立创纸盒",
+      "title": "纸盒首次个性化免费打样",
+      "category": "Materials",
+      "status": "active",
+      "type": "fabrication",
+      "payment": "zero_possible",
+      "cadence": "first",
+      "audience": [
+        "personal",
+        "enterprise"
+      ],
+      "region": "中国大陆",
+      "benefit": "定制纸盒 1 个，支持在线设计和印刷",
+      "gate": "纸盒平台从未成功支付订单；每客户编码及手机号限领一次；90 天有效。",
+      "cost": "官方说明符合条件可免运费及打样费；不可叠加活动，实际资格及结算需核对。",
+      "terms": "飞机盒上限 300×200×100 mm；平口及全封口箱上限 500×500×500 mm；双插、扣底盒上限 200×100×200 mm。邮政箱只支持空白，其他符合条件的盒型支持模板或在线设计。若还想领现货样品，务必先领现货。",
+      "example": "给 PCB 名片或小型硬件做独立彩印包装，在报价页核对尺寸和工艺。",
+      "deadline": null,
+      "lastVerified": "2026-12-30",
+      "sourceUpdated": null,
+      "rank": 5,
+      "source": [
+        {
+          "label": "官方免费打样活动与尺寸限制",
+          "url": "https://www.jlc-zh.com/free-sample"
+        },
+        {
+          "label": "官方领样与打样规则、先后顺序",
+          "url": "https://www.jlc.com/portal/server_guide_54703.html"
+        }
+      ]
+    },
+    {
+      "id": "jlc-paper-referral-custom",
+      "provider": "嘉立创纸盒",
+      "title": "纸盒老客助力打样券",
+      "category": "Materials",
+      "status": "active",
+      "type": "fabrication",
+      "payment": "zero_possible",
+      "cadence": "ongoing",
+      "audience": [
+        "personal",
+        "enterprise"
+      ],
+      "region": "中国大陆",
+      "benefit": "5 名合格新用户助力后可领定制打样券",
+      "gate": "通过官方专属链接邀请 5 位此前未注册且未下单的新用户，各自完成注册登录；同一手机号仅助力一次。",
+      "cost": "公开规则为免费打样券；90 天有效、不能叠加，实际资格和结算需核对。",
+      "terms": "允许按规则重复参与；严禁刷单、转卖、滥用。盒型、尺寸及印刷限制与首次免费打样相同。不能通过多个账户绕过手机号限制。",
+      "example": "已有真实创客团队可按活动规则自愿参与，申请下一次小批次产品包装打样。",
+      "deadline": null,
+      "lastVerified": "2026-12-30",
+      "sourceUpdated": null,
+      "rank": 14,
+      "source": [
+        {
+          "label": "官方免费打样活动与尺寸限制",
+          "url": "https://www.jlc-zh.com/free-sample"
+        },
+        {
+          "label": "官方领样与打样规则、先后顺序",
+          "url": "https://www.jlc.com/portal/server_guide_54703.html"
+        }
+      ]
     }
   ],
   "snapshot": {
     "algorithm": "sha256",
-    "contentHash": "e728419c2e1a40b21cb3118a02525c5500b0f12c42c4dbf2acb974a77e32e4d0",
-    "records": 20,
+    "contentHash": "d6bfc070fa4bd2b1583e46c8643857f12764d13350d7b8a76dee6c9e6e412e14",
+    "records": 23,
     "dateBasis": "Asia/Shanghai",
     "sourceLicense": "Original summaries CC BY 4.0; provider rules, trademarks and external pages excluded."
   }

@@ -67,7 +67,7 @@ npm test
 - refresh 输出需要复核的记录（7天未核验、待核验或日期状态变化），不自动登录、不代领、不假定网页 HTTP 200 表示活动仍有效。
 - 上新/change: 读取官方最新活动条款，核对活动日期、具体资格、费用与配送，区分实际可0元/加工免运费另计/配购/审核/满减；明确区分用户自定义模型和厂商标准样件，来源无法完整核实标 unknown。lastVerified 必须是实际阅读证据的日期，不能仅探测链接便更新。
 - 记录有明确截止且过期时自动归为 expired；30天未核验在展示层转为 unknown；保留历史以避免旧优惠误传。禁止重复 IDs 和倒退核验日期。重复 upsert 相同记录为无操作。
-- 构建生成 22 个独立静态页面、data.json、robots.txt、sitemap.xml、llms.txt、canonical、页面结构化数据。将来每次上新部署后校验实际 live JSON 与本地一致。
+- 构建生成按记录数量变化的独立静态页面、data.json、robots.txt、sitemap.xml、llms.txt、canonical、页面结构化数据。将来每次上新部署后校验实际 live JSON 与本地一致。
 - 不允许脚本自动申请、购买或联系商家；符合规则的真实需求由用户本人决定是否申请。
 
 ## Browser regression

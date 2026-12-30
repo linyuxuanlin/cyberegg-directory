@@ -1,7 +1,7 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),cp=require('node:child_process'),D=require('./data.cjs'),S=require('./snapshot.cjs');
 const rows=D.read(),s=S.validateSnapshot(S.make(rows));
 test('full source fidelity, dates, hash stable across ordering/build date',()=>{
- assert.equal(s.offers.length,20);
+ assert.equal(s.offers.length,rows.length);
  for(const orig of rows){const res=S.get(s,{id:orig.id}).offer;for(const key of Object.keys(orig))assert.deepEqual(res[key],orig[key]);assert.equal(res.eligibilityConfirmed,false);assert.equal(res.checkoutTotalConfirmed,false)}
  assert.equal(S.make([...rows].reverse()).snapshot.contentHash,s.snapshot.contentHash);
  assert.deepEqual(S.metadata(s).counts,{active:rows.filter(r=>D.effectiveStatus(r)==='active').length,unknown:rows.filter(r=>D.effectiveStatus(r)==='unknown').length,expired:rows.filter(r=>D.effectiveStatus(r)==='expired').length});
