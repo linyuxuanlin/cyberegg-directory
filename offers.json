@@ -739,5 +739,73 @@
         "url": "https://www.jlc.com/portal/server_guide_54703.html"
       }
     ]
+  },
+  {
+    "id": "jlcfa-pulley-first",
+    "provider": "嘉立创 FA",
+    "title": "同步轮首单 50 元抵扣",
+    "category": "Components",
+    "status": "active",
+    "type": "discount",
+    "payment": "discount",
+    "cadence": "first",
+    "audience": [
+      "personal",
+      "enterprise"
+    ],
+    "region": "中国大陆",
+    "benefit": "同步轮首单减 50 元，合格商品金额不超过 50 元可免货款",
+    "gate": "新老客户均可；须为柔性线活动所支持的型号，选型后页面出现对应领券入口。",
+    "cost": "运费需自付；超过 50 元补差价，不是全部订单免费。具体券可用性及净额须在下单页核对。",
+    "terms": "2026-10-27 公告：部分 3M/5M/8M/14M、S、T、MXL/XL/L/H 等齿形，铝合金或 45# 钢，外径 13–83.5mm，本色或黑色氧化；11-16 后续公告确认活动并更新柔性产线能力，不能据此推断每个新增规格均可用券。领券后 30 天有效，活动结束日期未公布。",
+    "example": "为自制相机滑轨或小型机械装置选配合适同步轮；先确认齿形、轴孔、带宽及实际运费，只为真实需求选型。",
+    "deadline": null,
+    "source": [
+      {
+        "label": "10月27日官方首单减免规则",
+        "url": "https://www.jlcfa.com/news/64561.html"
+      },
+      {
+        "label": "11月16日官方柔性线更新与活动说明",
+        "url": "https://www.jlcfa.com/news/65091.html"
+      },
+      {
+        "label": "嘉立创FA选型入口",
+        "url": "https://www.jlcfa.com/"
+      }
+    ],
+    "lastVerified": "2026-12-31",
+    "sourceUpdated": "2026-11-16",
+    "rank": 24
+  },
+  {
+    "id": "seeed-xiao-ch32x035-sponsorship",
+    "provider": "Seeed Studio",
+    "title": "XIAO CH32X035 社群硬件赞助",
+    "category": "Kits",
+    "status": "active",
+    "type": "sponsorship",
+    "payment": "approval",
+    "cadence": "ongoing",
+    "audience": [
+      "community",
+      "education"
+    ],
+    "region": "国际 · 地区及项目审核",
+    "benefit": "真实工作坊、创客空间及教育活动可申请开发板赞助",
+    "gate": "填写机构信息、活动计划和板卡用途；官方鼓励使用组织邮箱。个人无条件领板不适用。",
+    "cost": "获批数量、配送地区、运费/税费和是否有其他条件均未公布；不保证审批或免费配送。",
+    "terms": "官方 12-29 更新公告提供免费硬件赞助申请入口；表单未能独立读取，申请结果和截止日期未知。普通个人订单为 1 美元预售、每单最多 20 件，不是赠品。",
+    "example": "如有真实 Arduino/RISC-V 社群课程，可由组织方准备课程计划后阅读官方申请说明。",
+    "deadline": null,
+    "source": [
+      {
+        "label": "官方板卡及社区赞助公告（12-29更新）",
+        "url": "https://www.seeedstudio.com/blog/2026/12/23/meet-the-seeed-studio-xiao-ch32x035-a-risc-v-development-board-for-just-1/"
+      }
+    ],
+    "lastVerified": "2026-12-31",
+    "sourceUpdated": "2026-12-29",
+    "rank": 25
   }
 ]
