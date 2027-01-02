@@ -57,3 +57,15 @@ Cloudflare Worker 名 cyberegg-directory，独立域 cyberegg.wiki-power.com，a
 npx wrangler deploy
 ```
 Mac 若需 HTTP proxy，使用当前正常代理的明确环境变量；不要改变全局网络配置。上线后逐个验证 sitemap URL HTTP 200、data.json byte match、真实浏览器交互，才将项目加入 AI Lab。不可修改其他项目、域级 robots 规则或现有站点。
+
+## International directory
+
+The English website lives at `/en/`. It defaults to documented records with explicit international scope. The region selector is independent of the language. Saved IDs use the existing browser key in both locales. The Saved view includes every region and status and supports side-by-side comparison of two or more matching records.
+
+- Keep source evidence in `offers.json`. English summaries in `translations.en.json` are keyed by stable ID. Provide provider, title, benefit, eligibility gate, cost, terms, example and one label per original source in the same order. The build always takes the URLs and dates directly from the original.
+- Run `node scripts/english.cjs` to list records needing review and their current fingerprints. Review the complete record, URLs, source order and regional scope before copying a fingerprint into the translation. Never refresh fingerprints in bulk. SHA-256 covers the canonical record including source labels, source URLs, status and deadline. Only rank and lastVerified are excluded so routine rechecks preserve reviewed wording.
+- Missing, partial or mismatched translations use original links and an explicit pending notice. Region and costs are unknown. Ended records stay ended. Other records await review. The exact region descriptions in `scripts/english.cjs` require separate review. Unrecognized regions stay outside the international filter.
+- The English feed at `/en/data.json` is website-specific and reports status at build time. The CLI and MCP continue to use only the Chinese v1 snapshot at `/data.json`. Both sitemaps are advertised in robots.txt and carry reciprocal language links.
+- `candidates.json` contains evidence notes for human review only. The build does not import it. Keep it outside published assets and the offline package.
+
+Run `npm run build` followed by `npm test`. For browser checks, use the existing preview command and run `PW_PATH=/path/to/playwright node scripts/ui-smoke.cjs` on a host where Chrome can launch. The suite defaults to Playwright’s installed Chrome channel. It also runs `scripts/ui-international.cjs` against local assets with network access disabled, including JavaScript-disabled pages in both languages. It inspects provider links without opening them.

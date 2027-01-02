@@ -1,0 +1,29 @@
+[
+  {
+    "program": "NextPCB Accelerator",
+    "checkedOn": "2027-01-02",
+    "terms": [
+      "Applications are evaluated. Designs must use the chip or module designated by the campaign. Check individual campaign criteria. No current chip list was confirmed.",
+      "Business projects have priority. Original personal or hobby designs must allow sharing for marketing.",
+      "Sponsorship covers two assembled prototypes including fabrication, components, assembly and global shipping, up to USD 500 total unless the campaign specifies otherwise. Applicants may need to supply unavailable components.",
+      "One sponsorship per month. The order must be placed within six months of approval."
+    ],
+    "sources": [
+      "https://www.nextpcb.com/free-pcba-prototypes-nextpcb-accelerator",
+      "https://www.crowdsupply.com/nextpcb/launchpad"
+    ]
+  },
+  {
+    "program": "Forlinx Global Developer Program",
+    "checkedOn": "2027-01-02",
+    "terms": [
+      "The technical team evaluates applications. No fixed deadline or follower threshold was shown.",
+      "High-impact creators may qualify for a funded board to keep after publishing a review.",
+      "Smaller creators may borrow a unit for up to 45 days and pay return shipping.",
+      "A review or tutorial is due within 45 days. Honest technical feedback is expected. Global outbound shipping is covered for approved participants."
+    ],
+    "sources": [
+      "https://www.forlinx.net/global-developer-program.html"
+    ]
+  }
+]
